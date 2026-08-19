@@ -1,44 +1,45 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CircularBadge, DoodleBurst, ArrowUpRight } from './DoodleIcons'
 import { pastClients } from '../data/websiteData'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export const PastClientsSection = () => {
-  const sectionRef = useRef(null)
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.05,
+        delayChildren: 0.1
+      }
+    }
+  }
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.client-logo-item', {
-        scrollTrigger: {
-          trigger: '.clients-logo-grid',
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        scale: 0.85,
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        stagger: 0.05,
-        ease: 'back.out(1.5)'
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
+  const logoCellVariants = {
+    hidden: { opacity: 0, scale: 0.88, y: 15 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+    }
+  }
 
   return (
-    <section ref={sectionRef} id="clients" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-12 sm:pt-16 lg:pt-20 overflow-hidden">
+    <section id="clients" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-12 sm:pt-16 lg:pt-20 overflow-hidden">
       
       {/* Top Header Row */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 w-full mb-4 sm:mb-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           
           {/* Left: Huge Title */}
-          <div className="lg:col-span-5 relative">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 relative"
+          >
             <h2 className="font-display text-7xl sm:text-8xl md:text-9xl lg:text-[8.8rem] xl:text-[9.8rem] leading-[0.92] tracking-tight uppercase text-[#d4f15d] select-none">
               PAST <br />
               CLIENTS
@@ -50,10 +51,16 @@ export const PastClientsSection = () => {
             >
               <DoodleBurst className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Center: Mission & Subtitle */}
-          <div className="lg:col-span-4 flex flex-col space-y-3 sm:space-y-4 pb-1 sm:pb-2">
+          <motion.div 
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 flex flex-col space-y-3 sm:space-y-4 pb-1 sm:pb-2"
+          >
             <div>
               <span className="font-sans text-xs font-bold uppercase tracking-widest text-[#d4f15d] border-b-2 border-[#d4f15d] pb-0.5 inline-block">
                 TRUSTED BY BRANDS
@@ -69,7 +76,7 @@ export const PastClientsSection = () => {
                 <span className="text-[#d4f15d]">ONE GOAL – GROWTH.</span>
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Circular Rotating Badge */}
           <div className="lg:col-span-3 flex justify-start lg:justify-end items-end pb-1 sm:pb-2">
@@ -94,16 +101,21 @@ export const PastClientsSection = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 w-full flex-1 pb-16 sm:pb-20 relative">
         
         {/* The Giant Cream Card Container with Top-Right and Bottom-Left Chamfers */}
-        <div 
-          className="clients-logo-grid bg-[#f4f0e6] text-[#071911] rounded-none shadow-2xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 relative overflow-hidden divide-x divide-y divide-[#071911]/15"
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="bg-[#f4f0e6] text-[#071911] rounded-none shadow-2xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 relative overflow-hidden divide-x divide-y divide-[#071911]/15"
           style={{
             clipPath: "polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 44px 100%, 0 calc(100% - 44px))"
           }}
         >
           {pastClients.map((client) => (
-            <div 
+            <motion.div 
               key={client.id}
-              className="client-logo-item bg-[#f4f0e6] p-5 sm:p-7 md:p-8 flex flex-col items-center justify-center text-center transition-colors duration-300 min-h-[140px] sm:min-h-[160px] group cursor-pointer hover:bg-white"
+              variants={logoCellVariants}
+              className="bg-[#f4f0e6] p-5 sm:p-7 md:p-8 flex flex-col items-center justify-center text-center transition-colors duration-300 min-h-[140px] sm:min-h-[160px] group cursor-pointer hover:bg-white"
             >
               <motion.img 
                 loading="lazy"
@@ -114,16 +126,16 @@ export const PastClientsSection = () => {
                 alt={client.name}
                 className="max-h-16 sm:max-h-20 w-auto max-w-[85%] object-contain filter contrast-110"
               />
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Floating Bottom Badge: "And Many More... ↗" */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
           className="absolute bottom-9 sm:bottom-11 left-8 sm:left-12 z-20"
         >
           <motion.div 

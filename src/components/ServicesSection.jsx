@@ -1,49 +1,31 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { servicesList } from '../data/websiteData'
 import { ArrowUpRight, DoodleBurst } from './DoodleIcons'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export const ServicesSection = () => {
-  const sectionRef = useRef(null)
   const topServices = servicesList.slice(0, 4)
   const bottomServices = servicesList.slice(4, 6)
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.service-top-card', {
-        scrollTrigger: {
-          trigger: '.service-top-grid',
-          start: 'top 82%',
-          toggleActions: 'play none none none'
-        },
-        y: 50,
-        opacity: 0,
-        scale: 0.96,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: 'power3.out'
-      })
+  const topGridVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.1
+      }
+    }
+  }
 
-      gsap.from('.service-bottom-card', {
-        scrollTrigger: {
-          trigger: '.service-bottom-grid',
-          start: 'top 88%',
-          toggleActions: 'play none none none'
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: 'power3.out'
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
+  const cardVariants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    }
+  }
 
   // Service Category Icons
   const renderIcon = (type) => {
@@ -96,7 +78,7 @@ export const ServicesSection = () => {
   }
 
   return (
-    <section ref={sectionRef} id="services" className="relative bg-[#071911] text-white">
+    <section id="services" className="relative bg-[#071911] text-white">
 
       {/* Main Content Area */}
       <div className="min-h-screen max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-center pt-20 sm:pt-24 pb-10 sm:pb-12">
@@ -128,14 +110,21 @@ export const ServicesSection = () => {
 
         </div>
 
-        {/* Top 4 Cards Grid with GSAP ScrollTrigger Stagger */}
-        <div className="service-top-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 lg:gap-5 mb-4 lg:mb-5">
+        {/* Top 4 Cards Grid */}
+        <motion.div 
+          variants={topGridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 lg:gap-5 mb-4 lg:mb-5"
+        >
           {topServices.map((service, idx) => (
             <motion.div
               key={service.id}
+              variants={cardVariants}
               whileHover={{ y: -7, scale: 1.02 }}
               transition={{ duration: 0.25 }}
-              className="service-top-card bg-[#f4f0e6] text-[#071911] p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between shadow-xl relative group overflow-hidden cursor-pointer"
+              className="bg-[#f4f0e6] text-[#071911] p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between shadow-xl relative group overflow-hidden cursor-pointer"
               style={{
                 clipPath: "polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%)"
               }}
@@ -200,16 +189,19 @@ export const ServicesSection = () => {
 
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Bottom 2 Wide Cards with GSAP ScrollTrigger */}
-        <div className="service-bottom-grid grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-4.5 lg:gap-5">
+        {/* Bottom 2 Wide Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-4.5 lg:gap-5">
 
           {/* Card 05: Website Development */}
           <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6 }}
             whileHover={{ y: -5, scale: 1.01 }}
-            transition={{ duration: 0.25 }}
-            className="service-bottom-card lg:col-span-8 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl group cursor-pointer"
+            className="lg:col-span-8 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl group cursor-pointer"
             style={{
               clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
             }}
@@ -244,9 +236,12 @@ export const ServicesSection = () => {
 
           {/* Card 06: Meta Ads */}
           <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             whileHover={{ y: -5, scale: 1.01 }}
-            transition={{ duration: 0.25 }}
-            className="service-bottom-card lg:col-span-4 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex items-center justify-between gap-4 shadow-xl group cursor-pointer"
+            className="lg:col-span-4 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex items-center justify-between gap-4 shadow-xl group cursor-pointer"
             style={{
               clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
             }}

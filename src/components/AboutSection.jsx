@@ -1,46 +1,28 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { teamMembers } from '../data/websiteData'
 import { ArrowUpRight } from './DoodleIcons'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export const AboutSection = () => {
-  const sectionRef = useRef(null)
+  const teamGridVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.15
+      }
+    }
+  }
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.about-team-card', {
-        scrollTrigger: {
-          trigger: '.about-team-grid',
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        y: 45,
-        opacity: 0,
-        scale: 0.95,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out'
-      })
-
-      gsap.from('.about-story-card', {
-        scrollTrigger: {
-          trigger: '.about-story-card',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        x: -40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
+  const cardVariants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    }
+  }
 
   /*
    * Each portrait is supplied as a transparent cutout.
@@ -79,7 +61,6 @@ export const AboutSection = () => {
 
   return (
     <section
-      ref={sectionRef}
       id="about"
       className="relative min-h-screen overflow-hidden bg-[#071911] text-white flex flex-col justify-between"
     >
@@ -124,16 +105,21 @@ export const AboutSection = () => {
         <div className="relative z-10 grid w-full grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
 
           {/* =====================================================
-              LEFT — STORY CARD (GSAP Animated)
+              LEFT — STORY CARD
           ====================================================== */}
-          <div className="relative lg:col-span-6 mt-20 sm:mt-24 lg:mt-0">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative lg:col-span-6 mt-20 sm:mt-24 lg:mt-0"
+          >
 
             {/* Spacer creates the deliberate overlap with ABOUT US on desktop */}
             <div className="hidden lg:block lg:h-[130px] xl:h-[175px] 2xl:h-[210px]" />
 
             <div
               className="
-                about-story-card
                 relative
                 z-20
                 w-full
@@ -234,14 +220,17 @@ export const AboutSection = () => {
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
           {/* =====================================================
-              RIGHT — TEAM GRID (GSAP ScrollTrigger Stagger)
+              RIGHT — TEAM GRID
           ====================================================== */}
-          <div
+          <motion.div
+            variants={teamGridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
             className="
-              about-team-grid
               relative
               z-20
               grid
@@ -261,10 +250,10 @@ export const AboutSection = () => {
             {teamMembers.map((member) => (
               <motion.div
                 key={member.id}
+                variants={cardVariants}
                 whileHover={{ y: -7, scale: 1.02 }}
                 transition={{ duration: 0.25 }}
                 className="
-                  about-team-card
                   group
                   relative
                   flex
@@ -410,7 +399,7 @@ export const AboutSection = () => {
               </motion.div>
             ))}
 
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

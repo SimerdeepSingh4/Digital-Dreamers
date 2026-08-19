@@ -232,7 +232,7 @@ export const pastClients = [
 export const portfolioProjects = [
   {
     id: "01",
-    clientName: "CLIENT A",
+    clientName: "VERMONT FURNISHINGS",
     category: "INTERIOR STYLING BRAND",
     tagline: "Interior Styling Brand",
     description: "A premium interior styling brand focused on creating warm, harmonious, and beautifully balanced living spaces. We helped them strengthen their digital presence and attract the right audience through strategic content and targeted advertising.",

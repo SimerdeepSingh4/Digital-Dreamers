@@ -8,9 +8,9 @@ export const Footer = ({ lenis }) => {
     () =>
       buildNormalizedStripPath(84, {
         toothCount: 130,
-        minDepth: 0.02,
-        maxDepth: 0.10,
-        deepTearChance: 0.25,
+        minDepth: 0.015,
+        maxDepth: 0.055,
+        deepTearChance: 0.18,
       }),
     []
   )
@@ -19,9 +19,9 @@ export const Footer = ({ lenis }) => {
     () =>
       buildNormalizedStripPath(84, {
         toothCount: 130,
-        minDepth: 0.06,
-        maxDepth: 0.14,
-        deepTearChance: 0.25,
+        minDepth: 0.035,
+        maxDepth: 0.08,
+        deepTearChance: 0.18,
       }),
     []
   )
@@ -47,7 +47,7 @@ export const Footer = ({ lenis }) => {
   }
 
   return (
-    <footer className="relative w-full z-20 overflow-visible pt-8 sm:pt-10">
+    <footer className="relative w-full z-20 overflow-visible pt-6 sm:pt-8 md:pt-10">
       {/* SVG ClipPaths for Organic Torn Edges */}
       <svg width="0" height="0" className="absolute pointer-events-none">
         <defs>
@@ -68,7 +68,7 @@ export const Footer = ({ lenis }) => {
 
       {/* Layer 1: Cream Torn Paper Frame */}
       <div
-        className="relative w-full h-32 sm:h-36 md:h-40 bg-[#f4f0e6] drop-shadow-[0_-8px_16px_rgba(0,0,0,0.5)]"
+        className="relative w-full h-44 sm:h-40 md:h-40 bg-[#f4f0e6] drop-shadow-[0_-8px_16px_rgba(0,0,0,0.5)]"
         style={{
           clipPath: 'url(#footer-torn-strip-outer)',
           backgroundImage: `url("${PAPER_GRAIN_URI}")`,
@@ -109,9 +109,9 @@ export const Footer = ({ lenis }) => {
           </div>
         </motion.div>
 
-        {/* Center: Perfectly Centered Footer Content */}
-        <div className="w-full max-w-3xl mx-auto flex flex-col items-center justify-center text-center space-y-2 pt-8 sm:pt-9 md:pt-10 px-4 pointer-events-auto">
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm lg:text-[15px] font-display tracking-[0.14em] text-[#071911] uppercase font-black">
+        {/* Center: Perfectly Centered Footer Content with comfortable mobile spacing */}
+        <div className="w-full max-w-3xl mx-auto flex flex-col items-center justify-center text-center space-y-1.5 sm:space-y-2 pt-8 sm:pt-9 md:pt-10 px-3 sm:px-4 pointer-events-auto">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm lg:text-[15px] font-display tracking-[0.08em] sm:tracking-[0.14em] text-[#071911] uppercase font-black leading-tight">
             <span>DIGITAL DREAMERS</span>
             <span className="opacity-40">•</span>
             <span>CREATIVE MEDIA & PRODUCTION</span>
@@ -119,7 +119,7 @@ export const Footer = ({ lenis }) => {
             <span>MOHALI</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] sm:text-xs md:text-[13px] font-sans font-bold text-[#071911] uppercase tracking-wider">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 md:gap-4 text-[10px] sm:text-xs md:text-[13px] font-sans font-bold text-[#071911] uppercase tracking-wider leading-tight">
             <a href="#hero" onClick={(e) => handleLinkClick(e, '#hero')} className="hover:text-black hover:underline transition-all cursor-pointer">
               Home
             </a>
@@ -145,7 +145,7 @@ export const Footer = ({ lenis }) => {
             </a>
           </div>
 
-          <p className="text-[10px] sm:text-xs font-sans font-semibold text-[#071911]/80 tracking-wide">
+          <p className="text-[9px] sm:text-xs font-sans font-semibold text-[#071911]/80 tracking-wide pt-0.5">
             © {new Date().getFullYear()} Digital Dreamers. All Rights Reserved.
           </p>
         </div>

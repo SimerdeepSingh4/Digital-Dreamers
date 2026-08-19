@@ -158,9 +158,9 @@ export const App = () => {
             whileTap={{ scale: 0.9 }}
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#d4f15d] text-[#071911] shadow-[0_4px_24px_rgba(212,241,93,0.35)] flex items-center justify-center cursor-pointer border border-[#d4f15d]"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#d4f15d] text-[#071911] shadow-[0_4px_24px_rgba(212,241,93,0.35)] flex items-center justify-center cursor-pointer border border-[#d4f15d]"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" className="w-5 h-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" className="w-4 h-4 sm:w-5 sm:h-5">
               <polyline points="18 15 12 9 6 15" />
             </svg>
           </motion.button>

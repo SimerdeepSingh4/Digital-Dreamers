@@ -1,64 +1,77 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { portfolioProjects } from '../data/websiteData'
 import { ArrowUpRight, DoodleBurst, DoodleCurvedArrow } from './DoodleIcons'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export const PortfolioSection = () => {
-  const sectionRef = useRef(null)
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
   const [mobileReelIndex, setMobileReelIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
+
+  const touchStartX = useRef(0)
+  const touchStartY = useRef(0)
+  const mouseStartX = useRef(0)
+  const isMouseDown = useRef(false)
+
   const project = portfolioProjects[currentProjectIndex]
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.portfolio-header-block', {
-        scrollTrigger: {
-          trigger: '.portfolio-header-block',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      })
-
-      gsap.from('.portfolio-stats-grid', {
-        scrollTrigger: {
-          trigger: '.portfolio-stats-grid',
-          start: 'top 85%',
-          toggleActions: 'play none none none'
-        },
-        y: 35,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out'
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
-
   const nextProject = () => {
+    setDirection(1)
     setCurrentProjectIndex((prev) => (prev + 1) % portfolioProjects.length)
     setMobileReelIndex(0)
   }
 
   const prevProject = () => {
+    setDirection(-1)
     setCurrentProjectIndex((prev) => (prev - 1 + portfolioProjects.length) % portfolioProjects.length)
     setMobileReelIndex(0)
   }
 
-  const nextMobileReel = () => {
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX
+    touchStartY.current = e.touches[0].clientY
+  }
+
+  const handleTouchEnd = (e) => {
+    const deltaX = touchStartX.current - e.changedTouches[0].clientX
+    const deltaY = touchStartY.current - e.changedTouches[0].clientY
+
+    // Detect horizontal swipe if delta exceeds threshold and is mainly horizontal
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX > 0) {
+        nextProject()
+      } else {
+        prevProject()
+      }
+    }
+  }
+
+  const handleMouseDown = (e) => {
+    if (e.target.closest('button, a, input, textarea')) return
+    isMouseDown.current = true
+    mouseStartX.current = e.clientX
+  }
+
+  const handleMouseUp = (e) => {
+    if (!isMouseDown.current) return
+    isMouseDown.current = false
+    const deltaX = mouseStartX.current - e.clientX
+    if (Math.abs(deltaX) > 50) {
+      if (deltaX > 0) {
+        nextProject()
+      } else {
+        prevProject()
+      }
+    }
+  }
+
+  const nextMobileReel = (e) => {
+    e?.stopPropagation()
     setMobileReelIndex((prev) => (prev + 1) % project.topReels.length)
   }
 
-  const prevMobileReel = () => {
+  const prevMobileReel = (e) => {
+    e?.stopPropagation()
     setMobileReelIndex((prev) => (prev - 1 + project.topReels.length) % project.topReels.length)
   }
 
@@ -96,8 +109,32 @@ export const PortfolioSection = () => {
     }
   }
 
+  const slideVariants = {
+    enter: (dir) => ({
+      opacity: 0,
+      x: dir > 0 ? 35 : -35,
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+    },
+    exit: (dir) => ({
+      opacity: 0,
+      x: dir > 0 ? -35 : 35,
+      transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+    }),
+  }
+
   return (
-    <section ref={sectionRef} id="work" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-14 sm:pt-18 overflow-hidden">
+    <section
+      id="work"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-14 sm:pt-18 overflow-hidden select-none cursor-grab active:cursor-grabbing"
+    >
       
       {/* Main Container */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 w-full flex-1 py-4 space-y-12 sm:space-y-16">
@@ -105,10 +142,16 @@ export const PortfolioSection = () => {
         {/* =========================================================
             TOP SECTION: 3 Columns (Title + Client Card + B/A Phones)
         ========================================================== */}
-        <div className="portfolio-header-block flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-5 xl:gap-8 w-full">
+        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-5 xl:gap-8 w-full">
           
           {/* Column 1: Huge SELECTED PROJECTS Title + Tag */}
-          <div className="w-full lg:w-[28%] xl:w-[32%] shrink-0 flex flex-col justify-between items-start pt-1">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full lg:w-[28%] xl:w-[32%] shrink-0 flex flex-col justify-between items-start pt-1 pointer-events-auto"
+          >
             <div>
               <h2 className="font-display text-5xl sm:text-6xl lg:text-[5rem] xl:text-[6rem] 2xl:text-[8.3rem] leading-[0.98] tracking-[-0.01em] uppercase text-[#d4f15d] select-none">
                 SELECTED <br />
@@ -140,17 +183,18 @@ export const PortfolioSection = () => {
                 </motion.div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Column 2: Client Info Paper Card with Smooth Crossfade */}
           <div className="w-full lg:w-[36%] xl:w-[30%] flex">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div 
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 className="bg-[#f4f0e6] text-[#071911] p-5 sm:p-6 lg:p-7 flex flex-col justify-between shadow-2xl w-full"
                 style={{
                   clipPath: "polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%)"
@@ -205,13 +249,14 @@ export const PortfolioSection = () => {
 
           {/* Column 3: BEFORE & AFTER Feed Phone Mockups + Script Note */}
           <div className="w-full lg:w-[36%] xl:w-[38%] flex items-center justify-center lg:justify-end gap-3 sm:gap-4 xl:gap-5 relative">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={project.id + '-mockups'}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45 }}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 className="flex items-center justify-center gap-3 sm:gap-4 xl:gap-5 w-full"
               >
                 {/* BEFORE Phone */}
@@ -315,14 +360,15 @@ export const PortfolioSection = () => {
             </div>
 
             {/* 4 Cards Grid with Dual Chamfers */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div 
                 key={project.id + '-stats'}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4 }}
-                className="portfolio-stats-grid grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"
               >
                 {project.stats.map((stat, idx) => (
                   <motion.div
@@ -369,13 +415,14 @@ export const PortfolioSection = () => {
             </div>
 
             {/* Desktop View: 3 Mockup Phones */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div 
                 key={project.id + '-reels'}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45 }}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 className="hidden sm:flex flex-row items-center justify-center gap-4 md:gap-6 lg:gap-7 relative pt-2 pb-6"
               >
                 
@@ -408,13 +455,8 @@ export const PortfolioSection = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40 pointer-events-none" />
 
-                      <div className="relative z-10 pt-2">
-                        <p className="font-serif text-[11px] sm:text-xs text-neutral-100 font-medium leading-snug drop-shadow-md text-center">
-                          {project.topReels[0]?.title}
-                        </p>
-                      </div>
-
-                      <div className="relative z-10 flex items-center justify-between pb-1">
+                      {/* Bottom Views Badge */}
+                      <div className="relative z-10 flex items-center justify-between pb-1 mt-auto">
                         <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold">
                           <span>👁</span>
                           <span>{project.topReels[0]?.views}</span>
@@ -444,12 +486,8 @@ export const PortfolioSection = () => {
                         <span>...</span>
                       </div>
 
-                      <div className="relative z-10 pb-1">
-                        <span className="font-serif text-xs text-neutral-300 italic block">A Premium</span>
-                        <h4 className="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                          Renovation
-                        </h4>
-                        <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full inline-flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold mt-1.5">
+                      <div className="relative z-10 pb-1 mt-auto">
+                        <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full inline-flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold">
                           <span>👁</span>
                           <span>{project.topReels[1]?.views}</span>
                         </div>
@@ -485,13 +523,7 @@ export const PortfolioSection = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/40 pointer-events-none" />
 
-                      <div className="relative z-10 pt-2 text-center">
-                        <p className="font-serif text-[11px] sm:text-xs text-neutral-100 font-medium leading-snug drop-shadow-md">
-                          {project.topReels[2]?.title}
-                        </p>
-                      </div>
-
-                      <div className="relative z-10 flex items-center justify-between pb-1">
+                      <div className="relative z-10 flex items-center justify-between pb-1 mt-auto">
                         <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold">
                           <span>👁</span>
                           <span>{project.topReels[2]?.views}</span>
@@ -554,13 +586,7 @@ export const PortfolioSection = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40 pointer-events-none" />
 
-                      <div className="relative z-10 pt-2 text-center">
-                        <p className="font-serif text-xs text-neutral-100 font-medium leading-snug drop-shadow-md">
-                          {project.topReels[mobileReelIndex]?.title}
-                        </p>
-                      </div>
-
-                      <div className="relative z-10 flex items-center justify-start pb-1">
+                      <div className="relative z-10 flex items-center justify-start pb-1 mt-auto">
                         <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2.5 py-0.5 rounded-full flex items-center space-x-1 text-[11px] text-[#f4f0e6] font-bold">
                           <span>👁</span>
                           <span>{project.topReels[mobileReelIndex]?.views}</span>
@@ -586,7 +612,10 @@ export const PortfolioSection = () => {
                   {project.topReels.map((_, idx) => (
                     <button
                       key={idx}
-                      onClick={() => setMobileReelIndex(idx)}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setMobileReelIndex(idx)
+                      }}
                       aria-label={`Go to reel ${idx + 1}`}
                       className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                         mobileReelIndex === idx ? 'w-6 bg-[#d4f15d]' : 'w-2.5 bg-neutral-600 hover:bg-neutral-400'
@@ -641,7 +670,12 @@ export const PortfolioSection = () => {
             {portfolioProjects.map((p, idx) => (
               <button
                 key={p.id}
-                onClick={() => setCurrentProjectIndex(idx)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setDirection(idx > currentProjectIndex ? 1 : -1)
+                  setCurrentProjectIndex(idx)
+                  setMobileReelIndex(0)
+                }}
                 aria-label={`View project ${p.clientName}`}
                 className={`w-3.5 h-3.5 rounded-full transition-all duration-300 cursor-pointer ${
                   currentProjectIndex === idx
@@ -656,7 +690,10 @@ export const PortfolioSection = () => {
           <motion.button
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
-            onClick={nextProject}
+            onClick={(e) => {
+              e.stopPropagation()
+              nextProject()
+            }}
             className="bg-[#d4f15d] text-[#071911] px-6 py-3 font-sans font-black text-xs sm:text-sm uppercase tracking-wider flex items-center space-x-3 hover:bg-black hover:text-[#d4f15d] transition-all shadow-md cursor-pointer group"
             style={{
               clipPath: "polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)"
