@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Bebas Neue", sans-serif;
+  --font-heading: "Syne", "Anton", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-marker: "Permanent Marker", cursive;
+
+  --color-brand-bg: #071911;
+  --color-brand-bg-dark: #05120c;
+  --color-brand-lime: #d4f15d;
+  --color-brand-lime-light: #e4fa6d;
+  --color-brand-lime-dark: #b5d53a;
+  --color-card-cream: #f4f0e6;
+  --color-card-cream-light: #faf7f0;
+  --color-card-cream-dark: #e8e2d3;
+  --color-stripe-light: #d6e58b;
+  --color-stripe-dark: #8ea944;
+}
+
+/* Base resets & smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #071911;
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #06150e;
+}
+::-webkit-scrollbar-thumb {
+  background: #254a32;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4f15d;
+}
+
+/* Custom Chamfer (Cut-Corner) Utilities */
+.chamfer-tr-sm {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+}
+
+.chamfer-tr-lg {
+  clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%);
+}
+
+.chamfer-card {
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+}
+
+.chamfer-diagonal-card {
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px));
+}
+
+.chamfer-both-corners {
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%);
+}
+
+.chamfer-banner-pill {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.chamfer-hero-badge {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.chamfer-tag {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+/* Striped Pattern Ribbon Banner */
+.striped-banner {
+  background: repeating-linear-gradient(
+    90deg,
+    #d6e58b 0px,
+    #d6e58b 26px,
+    #8ea944 26px,
+    #8ea944 52px
+  );
+}
+
+@media (min-width: 768px) {
+  .striped-banner {
+    background: repeating-linear-gradient(
+      90deg,
+      #d6e58b 0px,
+      #d6e58b 34px,
+      #8ea944 34px,
+      #8ea944 68px
+    );
+  }
+}
+
+/* Torn paper edge effect for Contact section */
+.torn-paper-edge {
+  position: relative;
+}
+.torn-paper-edge::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath fill='%23f4f0e6' d='M0,0 L20,18 L45,4 L70,22 L95,6 L120,24 L145,8 L170,20 L195,5 L220,22 L245,7 L270,25 L295,9 L320,23 L345,6 L370,20 L395,8 L420,24 L445,7 L470,22 L495,5 L520,26 L545,9 L570,22 L595,7 L620,24 L645,8 L670,21 L695,6 L720,25 L745,10 L770,22 L795,7 L820,24 L845,9 L870,23 L895,6 L920,22 L945,8 L970,25 L995,7 L1020,23 L1045,9 L1070,21 L1095,5 L1120,24 L1145,8 L1170,22 L1195,7 L1200,15 L1200,30 L0,30 Z'/%3E%3C/svg%3E");
+  background-size: 600px 28px;
+  background-repeat: repeat-x;
+}
+
+/* Stamp Rotate Animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow 28s linear infinite reverse;
+}
+
+/* Subtle Floating Animation */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+/* Neon Text Glow */
+.text-glow-lime {
+  text-shadow: 0 0 20px rgba(212, 241, 93, 0.4);
+}
+
+/* Helper font definitions */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-marker {
+  font-family: var(--font-marker);
+}
