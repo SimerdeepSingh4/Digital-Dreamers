@@ -1,12 +1,48 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { portfolioProjects } from '../data/websiteData'
 import { ArrowUpRight, DoodleBurst, DoodleCurvedArrow } from './DoodleIcons'
 
+gsap.registerPlugin(ScrollTrigger)
+
 export const PortfolioSection = () => {
+  const sectionRef = useRef(null)
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
   const [mobileReelIndex, setMobileReelIndex] = useState(0)
   const project = portfolioProjects[currentProjectIndex]
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.portfolio-header-block', {
+        scrollTrigger: {
+          trigger: '.portfolio-header-block',
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out'
+      })
+
+      gsap.from('.portfolio-stats-grid', {
+        scrollTrigger: {
+          trigger: '.portfolio-stats-grid',
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        y: 35,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out'
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const nextProject = () => {
     setCurrentProjectIndex((prev) => (prev + 1) % portfolioProjects.length)
@@ -61,7 +97,7 @@ export const PortfolioSection = () => {
   }
 
   return (
-    <section id="work" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-14 sm:pt-18 overflow-hidden">
+    <section ref={sectionRef} id="work" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-14 sm:pt-18 overflow-hidden">
       
       {/* Main Container */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 w-full flex-1 py-4 space-y-12 sm:space-y-16">
@@ -69,16 +105,11 @@ export const PortfolioSection = () => {
         {/* =========================================================
             TOP SECTION: 3 Columns (Title + Client Card + B/A Phones)
         ========================================================== */}
-        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-5 xl:gap-8 w-full">
+        <div className="portfolio-header-block flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-5 xl:gap-8 w-full">
           
           {/* Column 1: Huge SELECTED PROJECTS Title + Tag */}
           <div className="w-full lg:w-[28%] xl:w-[32%] shrink-0 flex flex-col justify-between items-start pt-1">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div>
               <h2 className="font-display text-5xl sm:text-6xl lg:text-[5rem] xl:text-[6rem] 2xl:text-[8.3rem] leading-[0.98] tracking-[-0.01em] uppercase text-[#d4f15d] select-none">
                 SELECTED <br />
                 PROJECTS
@@ -108,7 +139,7 @@ export const PortfolioSection = () => {
                   <DoodleBurst className="w-6 h-6 sm:w-7 sm:h-7" />
                 </motion.div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Column 2: Client Info Paper Card with Smooth Crossfade */}
@@ -206,6 +237,8 @@ export const PortfolioSection = () => {
                     {/* Feed Screen Image */}
                     <div className="w-full h-full rounded-[18px] sm:rounded-[24px] overflow-hidden bg-neutral-900">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.beforeScreen}
                         alt={`${project.clientName} Before`}
                         className="w-full h-full object-cover object-top"
@@ -237,6 +270,8 @@ export const PortfolioSection = () => {
                     {/* Feed Screen Image */}
                     <div className="w-full h-full rounded-[18px] sm:rounded-[24px] overflow-hidden bg-neutral-900">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.afterScreen}
                         alt={`${project.clientName} After`}
                         className="w-full h-full object-cover object-top"
@@ -287,7 +322,7 @@ export const PortfolioSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.4 }}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"
+                className="portfolio-stats-grid grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"
               >
                 {project.stats.map((stat, idx) => (
                   <motion.div
@@ -365,6 +400,8 @@ export const PortfolioSection = () => {
                     
                     <div className="w-full h-full rounded-[20px] sm:rounded-[26px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3 text-white">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.topReels[0]?.bgImg}
                         alt={project.topReels[0]?.title}
                         className="absolute inset-0 w-full h-full object-cover"
@@ -394,6 +431,8 @@ export const PortfolioSection = () => {
                     
                     <div className="w-full h-full rounded-[20px] sm:rounded-[26px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3 text-white">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.topReels[1]?.bgImg}
                         alt={project.topReels[1]?.title}
                         className="absolute inset-0 w-full h-full object-cover"
@@ -438,6 +477,8 @@ export const PortfolioSection = () => {
                     
                     <div className="w-full h-full rounded-[20px] sm:rounded-[26px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3 text-white">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.topReels[2]?.bgImg}
                         alt={project.topReels[2]?.title}
                         className="absolute inset-0 w-full h-full object-cover"
@@ -505,6 +546,8 @@ export const PortfolioSection = () => {
                     
                     <div className="w-full h-full rounded-[24px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3.5 text-white">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.topReels[mobileReelIndex]?.bgImg}
                         alt={project.topReels[mobileReelIndex]?.title}
                         className="absolute inset-0 w-full h-full object-cover"

@@ -1,11 +1,49 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { servicesList } from '../data/websiteData'
 import { ArrowUpRight, DoodleBurst } from './DoodleIcons'
 
+gsap.registerPlugin(ScrollTrigger)
+
 export const ServicesSection = () => {
+  const sectionRef = useRef(null)
   const topServices = servicesList.slice(0, 4)
   const bottomServices = servicesList.slice(4, 6)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.service-top-card', {
+        scrollTrigger: {
+          trigger: '.service-top-grid',
+          start: 'top 82%',
+          toggleActions: 'play none none none'
+        },
+        y: 50,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out'
+      })
+
+      gsap.from('.service-bottom-card', {
+        scrollTrigger: {
+          trigger: '.service-bottom-grid',
+          start: 'top 88%',
+          toggleActions: 'play none none none'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power3.out'
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   // Service Category Icons
   const renderIcon = (type) => {
@@ -57,28 +95,8 @@ export const ServicesSection = () => {
     }
   }
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1
-      }
-    }
-  }
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-    }
-  }
-
   return (
-    <section id="services" className="relative bg-[#071911] text-white">
+    <section ref={sectionRef} id="services" className="relative bg-[#071911] text-white">
 
       {/* Main Content Area */}
       <div className="min-h-screen max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-center pt-20 sm:pt-24 pb-10 sm:pb-12">
@@ -87,13 +105,7 @@ export const ServicesSection = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 pb-4 lg:pb-6 mb-6 lg:mb-3">
 
           {/* Section Heading with Burst */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative inline-block"
-          >
+          <div className="relative inline-block">
             <h2 className="font-['Anton'] text-6xl sm:text-8xl md:text-9xl lg:text-[8rem] xl:text-[9.2rem] 2xl:text-[10rem] tracking-tight uppercase text-[#d4f15d] leading-[0.82] select-none">
               OUR SERVICES
             </h2>
@@ -104,39 +116,26 @@ export const ServicesSection = () => {
             >
               <DoodleBurst className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
             </motion.div>
-          </motion.div>
+          </div>
 
           {/* Subtitle with Arrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-md lg:max-w-xl lg:pb-2 flex flex-col items-start"
-          >
+          <div className="max-w-md lg:max-w-xl lg:pb-2 flex flex-col items-start">
             <p className="font-sans text-sm sm:text-base lg:text-[17px] xl:text-[18px] text-neutral-200 leading-[1.45]">
               From content that connects to campaigns that convert, we offer end-to-end creative and digital solutions to help your brand stand out and grow.
             </p>
             <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 text-[#d4f15d] mt-2" strokeWidth={2.5} />
-          </motion.div>
+          </div>
 
         </div>
 
-        {/* Top 4 Cards Grid with Staggered Entrance */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 lg:gap-5 mb-4 lg:mb-5"
-        >
+        {/* Top 4 Cards Grid with GSAP ScrollTrigger Stagger */}
+        <div className="service-top-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 lg:gap-5 mb-4 lg:mb-5">
           {topServices.map((service, idx) => (
             <motion.div
               key={service.id}
-              variants={cardVariants}
               whileHover={{ y: -7, scale: 1.02 }}
               transition={{ duration: 0.25 }}
-              className="bg-[#f4f0e6] text-[#071911] p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between shadow-xl relative group overflow-hidden cursor-pointer"
+              className="service-top-card bg-[#f4f0e6] text-[#071911] p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between shadow-xl relative group overflow-hidden cursor-pointer"
               style={{
                 clipPath: "polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%)"
               }}
@@ -182,8 +181,10 @@ export const ServicesSection = () => {
                   }}
                 />
 
-                {/* Product/Illustration cutout with subtle floating oscillation */}
+                {/* Product/Illustration cutout with lazy loading */}
                 <motion.img
+                  loading="lazy"
+                  decoding="async"
                   animate={{ y: [-3, 3, -3] }}
                   transition={{ duration: 3 + idx * 0.5, repeat: Infinity, ease: "easeInOut" }}
                   src={service.image}
@@ -199,23 +200,16 @@ export const ServicesSection = () => {
 
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Bottom 2 Wide Cards */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-4.5 lg:gap-5"
-        >
+        {/* Bottom 2 Wide Cards with GSAP ScrollTrigger */}
+        <div className="service-bottom-grid grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-4.5 lg:gap-5">
 
           {/* Card 05: Website Development */}
           <motion.div
-            variants={cardVariants}
             whileHover={{ y: -5, scale: 1.01 }}
             transition={{ duration: 0.25 }}
-            className="lg:col-span-8 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl group cursor-pointer"
+            className="service-bottom-card lg:col-span-8 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl group cursor-pointer"
             style={{
               clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
             }}
@@ -250,10 +244,9 @@ export const ServicesSection = () => {
 
           {/* Card 06: Meta Ads */}
           <motion.div
-            variants={cardVariants}
             whileHover={{ y: -5, scale: 1.01 }}
             transition={{ duration: 0.25 }}
-            className="lg:col-span-4 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex items-center justify-between gap-4 shadow-xl group cursor-pointer"
+            className="service-bottom-card lg:col-span-4 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex items-center justify-between gap-4 shadow-xl group cursor-pointer"
             style={{
               clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
             }}
@@ -280,7 +273,7 @@ export const ServicesSection = () => {
             </div>
           </motion.div>
 
-        </motion.div>
+        </div>
 
       </div>
 

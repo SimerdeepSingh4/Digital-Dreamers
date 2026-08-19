@@ -43,19 +43,19 @@ export const AchievementsSection = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
+        staggerChildren: 0.08,
+        delayChildren: 0.15
       }
     }
   }
 
   const phoneVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.9 },
+    hidden: { opacity: 0, y: 35, scale: 0.92 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] }
+      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
     }
   }
 
@@ -161,6 +161,8 @@ export const AchievementsSection = () => {
                   >
                     <div className="w-full h-full rounded-[15px] sm:rounded-[20px] md:rounded-[24px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-2 sm:p-3 text-white">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={video.img}
                         alt={video.title}
                         className="absolute inset-0 w-full h-full object-cover"

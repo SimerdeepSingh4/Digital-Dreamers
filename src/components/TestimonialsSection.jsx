@@ -10,7 +10,7 @@ export const TestimonialsSection = () => {
       opacity: 1,
       transition: {
         staggerChildren: 0.1,
-        delayChildren: 0.2
+        delayChildren: 0.15
       }
     }
   }
@@ -246,9 +246,9 @@ export const TestimonialsSection = () => {
               <div className="absolute -bottom-2 -left-2 sm:-bottom-1 sm:-left-1 text-[#d4f15d]">
                 <DoodleStar className="w-8 h-8 sm:w-10 sm:h-10 rotate-[-12deg]" />
               </div>
-            <div className="absolute -top-5 -right-12 hidden sm:block pl-3 shrink-0">
-              <DoodleCurvedArrow className="w-12 h-16 lg:w-20 lg:h-20 text-[#d4f15d] -rotate-20 -scale-x-100" />
-            </div>
+              <div className="absolute -top-5 -right-12 hidden sm:block pl-3 shrink-0">
+                <DoodleCurvedArrow className="w-12 h-16 lg:w-20 lg:h-20 text-[#d4f15d] -rotate-20 -scale-x-100" />
+              </div>
             </motion.div>
           </div>
 
@@ -282,7 +282,7 @@ export const TestimonialsSection = () => {
 
         </div>
       </div>
- 
+
     </section>
   )
 }
