@@ -1,45 +1,56 @@
 import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { portfolioProjects } from '../data/websiteData'
-import { ArrowUpRight, DoodleBurst, DoodleCurvedArrow, ScribbleArrow, DoodleSpark, PostItTag } from './DoodleIcons'
-import StripedBanner from './StripedBanner'
+import { ArrowUpRight, DoodleBurst, DoodleCurvedArrow } from './DoodleIcons'
 
 export const PortfolioSection = () => {
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
+  const [mobileReelIndex, setMobileReelIndex] = useState(0)
   const project = portfolioProjects[currentProjectIndex]
 
   const nextProject = () => {
     setCurrentProjectIndex((prev) => (prev + 1) % portfolioProjects.length)
+    setMobileReelIndex(0)
   }
 
   const prevProject = () => {
     setCurrentProjectIndex((prev) => (prev - 1 + portfolioProjects.length) % portfolioProjects.length)
+    setMobileReelIndex(0)
+  }
+
+  const nextMobileReel = () => {
+    setMobileReelIndex((prev) => (prev + 1) % project.topReels.length)
+  }
+
+  const prevMobileReel = () => {
+    setMobileReelIndex((prev) => (prev - 1 + project.topReels.length) % project.topReels.length)
   }
 
   const renderStatIcon = (iconName) => {
     switch (iconName) {
       case 'eye':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#071911" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 sm:w-7 sm:h-7">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-            <circle cx="12" cy="12" r="3" />
+            <circle cx="12" cy="12" r="3.2" />
           </svg>
         )
       case 'heart':
         return (
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+          <svg viewBox="0 0 24 24" fill="#071911" className="w-6 h-6 sm:w-7 sm:h-7">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
         )
       case 'send':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#071911" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 sm:w-7 sm:h-7">
             <line x1="22" y1="2" x2="11" y2="13" />
             <polygon points="22 2 15 22 11 13 2 9 22 2" />
           </svg>
         )
       case 'user':
         return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+          <svg viewBox="0 0 24 24" fill="#071911" className="w-6 h-6 sm:w-7 sm:h-7">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />
           </svg>
@@ -50,262 +61,506 @@ export const PortfolioSection = () => {
   }
 
   return (
-    <section id="work" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-16 sm:pt-20 overflow-hidden">
+    <section id="work" className="relative min-h-screen bg-[#071911] text-white flex flex-col justify-between pt-14 sm:pt-18 overflow-hidden">
       
-      {/* Top Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
-          
-          {/* Main Title & Real Impact Badge */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <h2 className="font-display text-6xl sm:text-8xl md:text-9xl leading-[0.82] tracking-tight uppercase text-[#d4f15d] select-none">
-              SELECTED <br />
-              PROJECTS
-            </h2>
-
-            {/* Black Tag Badge */}
-            <div className="relative">
-              <div 
-                className="bg-[#0b120e] text-[#d4f15d] px-4 py-2.5 shadow-xl border border-neutral-800 flex items-center space-x-2 transform -rotate-3"
-                style={{
-                  clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)"
-                }}
-              >
-                <span className="font-marker text-sm sm:text-base tracking-wide">
-                  Real Work. Real Impact.
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-[#d4f15d]" />
-              </div>
-              <div className="absolute -right-5 -top-3 hidden sm:block">
-                <DoodleBurst className="w-6 h-6 text-white rotate-45" />
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Main Showcase Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 py-4 space-y-10">
+      {/* Main Container */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 w-full flex-1 py-4 space-y-12 sm:space-y-16">
         
-        {/* Top Half: Project Info Card + Before/After Feed Phones */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* =========================================================
+            TOP SECTION: 3 Columns (Title + Client Card + B/A Phones)
+        ========================================================== */}
+        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-5 xl:gap-8 w-full">
           
-          {/* Left: Project Info Paper Card */}
-          <div className="lg:col-span-5 flex">
-            <div 
-              className="bg-[#f4f0e6] text-[#071911] p-6 sm:p-8 flex flex-col justify-between shadow-2xl w-full"
-              style={{
-                clipPath: "polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%)"
-              }}
+          {/* Column 1: Huge SELECTED PROJECTS Title + Tag */}
+          <div className="w-full lg:w-[28%] xl:w-[32%] shrink-0 flex flex-col justify-between items-start pt-1">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div>
-                {/* Project Number */}
-                <div className="font-sans text-sm font-bold tracking-widest text-neutral-800 uppercase flex items-center space-x-2">
-                  <span>{project.id}</span>
-                  <div className="w-8 h-[2px] bg-neutral-800" />
-                </div>
+              <h2 className="font-display text-5xl sm:text-6xl lg:text-[5rem] xl:text-[6rem] 2xl:text-[8.3rem] leading-[0.98] tracking-[-0.01em] uppercase text-[#d4f15d] select-none">
+                SELECTED <br />
+                PROJECTS
+              </h2>
 
-                {/* Client Name & Category */}
-                <h3 className="font-display text-4xl sm:text-5xl text-[#071911] leading-none uppercase mt-3">
-                  {project.clientName}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-700 mt-1">
-                  {project.category}
-                </p>
-
-                {/* Description */}
-                <p className="font-sans text-xs sm:text-sm text-neutral-800 leading-relaxed mt-4">
-                  {project.description}
-                </p>
-
-                {/* Dotted separator */}
-                <div className="border-b border-dashed border-neutral-400 my-5" />
-
-                {/* WHAT WE DID */}
-                <div>
-                  <h4 className="font-sans text-xs font-extrabold uppercase tracking-wider text-[#071911] mb-3">
-                    WHAT WE DID
-                  </h4>
-                  <ul className="space-y-2 text-xs sm:text-sm text-neutral-900 font-sans">
-                    {project.deliverables.map((item, idx) => (
-                      <li key={idx} className="flex items-center space-x-2">
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#071911] shrink-0" strokeWidth={2.5} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Corner Arrow */}
-              <div className="flex justify-end pt-4">
-                <ArrowUpRight className="w-6 h-6 text-[#071911] stroke-[2.5]" />
-              </div>
-            </div>
-          </div>
-
-          {/* Right: BEFORE & AFTER Feed Phone Mockups */}
-          <div className="lg:col-span-7 flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 relative py-4">
-            
-            {/* BEFORE Phone */}
-            <div className="relative flex flex-col items-center">
-              {/* Sticky Tape Badge */}
-              <div className="absolute -top-3 left-6 z-20 bg-[#d4f15d] text-[#071911] font-sans font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-sm shadow-md transform -rotate-2">
-                BEFORE
-              </div>
-
-              {/* Curved indicator */}
-              <div className="absolute -top-6 right-8 hidden sm:block">
-                <DoodleCurvedArrow className="w-8 h-8 text-white -rotate-45" />
-              </div>
-
-              {/* iPhone Frame */}
-              <div className="w-56 sm:w-64 aspect-[9/18.5] bg-black rounded-[36px] p-2.5 shadow-2xl border-4 border-neutral-700/80 relative overflow-hidden">
-                {/* Dynamic Island */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-30" />
-                
-                {/* Feed Screen Image */}
-                <div className="w-full h-full rounded-[26px] overflow-hidden bg-neutral-900">
-                  <img
-                    src={project.beforeScreen}
-                    alt={`${project.clientName} Before`}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* AFTER Phone */}
-            <div className="relative flex flex-col items-center">
-              {/* Sticky Tape Badge */}
-              <div className="absolute -top-3 left-6 z-20 bg-[#d4f15d] text-[#071911] font-sans font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-sm shadow-md transform rotate-1">
-                AFTER
-              </div>
-
-              {/* Curved indicator */}
-              <div className="absolute -top-6 right-8 hidden sm:block">
-                <DoodleCurvedArrow className="w-8 h-8 text-white rotate-12" />
-              </div>
-
-              {/* iPhone Frame */}
-              <div className="w-56 sm:w-64 aspect-[9/18.5] bg-black rounded-[36px] p-2.5 shadow-2xl border-4 border-[#d4f15d]/50 relative overflow-hidden">
-                {/* Dynamic Island */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-30" />
-                
-                {/* Feed Screen Image */}
-                <div className="w-full h-full rounded-[26px] overflow-hidden bg-neutral-900">
-                  <img
-                    src={project.afterScreen}
-                    alt={`${project.clientName} After`}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Handwritten Text on Right */}
-            <div className="hidden xl:flex flex-col items-center text-center max-w-[140px] pl-2">
-              <span className="font-marker text-lg sm:text-xl leading-tight text-white transform rotate-3">
-                Stronger Presence, <br />
-                <span className="text-[#d4f15d]">Better Results!</span>
-              </span>
-              <DoodleBurst className="w-8 h-8 text-[#d4f15d] mt-2 rotate-45" />
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Bottom Half: RESULTS THAT MATTER (4 Stat Cards) + TOP PERFORMING CONTENT (3 Phones) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
-          
-          {/* Left: 4 Metric Stat Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center space-x-2 text-[#d4f15d]">
-              <span className="font-sans text-xs font-bold uppercase tracking-widest border-b border-[#d4f15d] pb-0.5">
-                RESULTS THAT MATTER
-              </span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5 text-[#d4f15d]">
-                <path d="M7 10l5 5 5-5" />
-              </svg>
-            </div>
-
-            {/* 4 Cards Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4">
-              {project.stats.map((stat, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 flex flex-col items-center text-center justify-between shadow-xl min-h-[140px]"
+              {/* Black Angled Tag Badge directly below title */}
+              <div className="mt-4 sm:mt-5 flex items-center space-x-3">
+                <motion.div 
+                  whileHover={{ rotate: 0, scale: 1.05 }}
+                  className="bg-[#0b120e] text-[#d4f15d] px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xl border border-neutral-800/90 flex items-center space-x-2 transform -rotate-3 transition-transform cursor-pointer"
                   style={{
-                    clipPath: "polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%)"
+                    clipPath: "polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)"
                   }}
                 >
-                  {/* Icon */}
-                  <div className="text-[#071911] mb-1">
-                    {renderStatIcon(stat.icon)}
-                  </div>
+                  <span className="font-marker text-xs sm:text-sm tracking-wide text-[#d4f15d]">
+                    Real Work. Real Impact.
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#d4f15d] stroke-[2.5]" />
+                </motion.div>
 
-                  {/* Value */}
-                  <div className="font-display text-3xl sm:text-4xl text-[#071911] leading-none my-1">
-                    {stat.value}
-                  </div>
-
-                  {/* Label */}
-                  <div className="font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-neutral-700 leading-tight">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+                {/* 3-Stroke Burst Underneath */}
+                <motion.div 
+                  animate={{ rotate: [100, 110, 100] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="text-white"
+                >
+                  <DoodleBurst className="w-6 h-6 sm:w-7 sm:h-7" />
+                </motion.div>
+              </div>
+            </motion.div>
           </div>
 
-          {/* Right: TOP PERFORMING CONTENT (3 Phones) */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center space-x-2 text-white">
-              <span className="font-sans text-xs font-bold uppercase tracking-widest text-[#d4f15d]">
-                TOP PERFORMING CONTENT
-              </span>
-              <div className="w-12 h-[1px] bg-[#d4f15d]" />
-            </div>
-
-            {/* 3 Reels Phone Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-center">
-              {project.topReels.map((reel, idx) => (
-                <div key={idx} className="relative flex flex-col items-center group">
-                  
-                  {/* Yellow Post-It Views Badge */}
-                  <div className="absolute -top-3 right-4 z-20 bg-[#d4f15d] text-[#071911] font-sans font-bold text-xs uppercase px-2.5 py-1 rounded-sm shadow-md transform rotate-2">
-                    {reel.viewsLabel}
+          {/* Column 2: Client Info Paper Card with Smooth Crossfade */}
+          <div className="w-full lg:w-[36%] xl:w-[30%] flex">
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="bg-[#f4f0e6] text-[#071911] p-5 sm:p-6 lg:p-7 flex flex-col justify-between shadow-2xl w-full"
+                style={{
+                  clipPath: "polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%)"
+                }}
+              >
+                <div>
+                  {/* Project Number */}
+                  <div className="font-sans text-xs sm:text-sm font-black tracking-widest text-neutral-800 uppercase flex items-center space-x-2">
+                    <span>{project.id}</span>
+                    <div className="w-8 h-[2px] bg-neutral-800" />
                   </div>
 
-                  {/* Mini iPhone Screen */}
-                  <div className="w-full max-w-[190px] aspect-[9/16] bg-black rounded-[28px] p-2 shadow-xl border-2 border-neutral-700 relative overflow-hidden group-hover:scale-105 transition-transform duration-300">
-                    <div className="w-full h-full rounded-[20px] overflow-hidden bg-neutral-900 relative">
+                  {/* Client Name & Category */}
+                  <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#071911] leading-none uppercase mt-3 tracking-tight">
+                    {project.clientName}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm font-extrabold uppercase tracking-wider text-neutral-800 mt-1">
+                    {project.category}
+                  </p>
+
+                  {/* Description */}
+                  <p className="font-sans text-xs sm:text-[13px] text-neutral-800 leading-relaxed mt-3 font-medium">
+                    {project.description}
+                  </p>
+
+                  {/* Dashed Separator */}
+                  <div className="border-b border-dashed border-neutral-400 my-4" />
+
+                  {/* WHAT WE DID */}
+                  <div>
+                    <h4 className="font-sans text-xs font-black uppercase tracking-wider text-[#071911] mb-2.5">
+                      WHAT WE DID
+                    </h4>
+                    <ul className="space-y-1.5 text-xs sm:text-[13px] text-neutral-900 font-sans font-semibold">
+                      {project.deliverables.map((item, idx) => (
+                        <li key={idx} className="flex items-center space-x-2">
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#071911] shrink-0" strokeWidth={2.8} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Corner Arrow */}
+                <div className="flex justify-end pt-4">
+                  <ArrowUpRight className="w-6 h-6 text-[#071911] stroke-[2.5]" />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Column 3: BEFORE & AFTER Feed Phone Mockups + Script Note */}
+          <div className="w-full lg:w-[36%] xl:w-[38%] flex items-center justify-center lg:justify-end gap-3 sm:gap-4 xl:gap-5 relative">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={project.id + '-mockups'}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.45 }}
+                className="flex items-center justify-center gap-3 sm:gap-4 xl:gap-5 w-full"
+              >
+                {/* BEFORE Phone */}
+                <motion.div 
+                  whileHover={{ y: -5, scale: 1.03 }}
+                  className="relative flex flex-col items-center cursor-pointer"
+                >
+                  {/* Sticky Tape Badge */}
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-30 bg-[#d4f15d] text-[#071911] font-marker text-[11px] uppercase px-3 py-0.5 rounded-sm shadow-md transform -rotate-2">
+                    BEFORE
+                  </div>
+
+                  {/* Curved indicator */}
+                  <div className="absolute -top-7 right-8 hidden sm:block">
+                    <DoodleCurvedArrow className="w-8 h-8 text-white -rotate-180" />
+                  </div>
+
+                  {/* iPhone Frame */}
+                  <div className="w-38 sm:w-44 lg:w-42 xl:w-48 aspect-[9/18.5] bg-black rounded-[26px] sm:rounded-[32px] p-2 shadow-2xl border-3 border-neutral-700/80 relative overflow-hidden">
+                    {/* Dynamic Island */}
+                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-12 sm:w-14 h-2.5 bg-black rounded-full z-30" />
+                    
+                    {/* Feed Screen Image */}
+                    <div className="w-full h-full rounded-[18px] sm:rounded-[24px] overflow-hidden bg-neutral-900">
                       <img
-                        src={reel.bgImg}
-                        alt={reel.title}
-                        className="w-full h-full object-cover"
+                        src={project.beforeScreen}
+                        alt={`${project.clientName} Before`}
+                        className="w-full h-full object-cover object-top"
                       />
-                      
-                      {/* Dark overlay with title */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-3">
-                        <p className="font-sans text-[11px] font-medium text-white leading-snug line-clamp-2">
-                          {reel.title}
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* AFTER Phone */}
+                <motion.div 
+                  whileHover={{ y: -5, scale: 1.03 }}
+                  className="relative flex flex-col items-center cursor-pointer"
+                >
+                  {/* Sticky Tape Badge */}
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-30 bg-[#d4f15d] text-[#071911] font-marker text-[11px] uppercase px-3 py-0.5 rounded-sm shadow-md transform rotate-2">
+                    AFTER
+                  </div>
+
+                  {/* Curved indicator */}
+                  <div className="absolute -top-8 right-10 hidden sm:block">
+                    <DoodleCurvedArrow className="w-8 h-8 text-white -rotate-180" />
+                  </div>
+
+                  {/* iPhone Frame */}
+                  <div className="w-38 sm:w-44 lg:w-42 xl:w-48 aspect-[9/18.5] bg-black rounded-[26px] sm:rounded-[32px] p-2 shadow-2xl border-3 border-neutral-700/80 relative overflow-hidden">
+                    {/* Dynamic Island */}
+                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-12 sm:w-14 h-2.5 bg-black rounded-full z-30" />
+                    
+                    {/* Feed Screen Image */}
+                    <div className="w-full h-full rounded-[18px] sm:rounded-[24px] overflow-hidden bg-neutral-900">
+                      <img
+                        src={project.afterScreen}
+                        alt={`${project.clientName} After`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Handwritten Text on Right */}
+                <div className="hidden 2xl:flex flex-col items-start text-left max-w-[120px] pl-1">
+                  <span className="font-marker text-sm leading-tight text-[#f4f0e6] transform rotate-3">
+                    Stronger <br />
+                    Presence, <br />
+                    <span className="text-[#d4f15d]">Better <br /> Results!</span>
+                  </span>
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                  >
+                    <DoodleBurst className="w-5 h-5 text-[#d4f15d] mt-1" />
+                  </motion.div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+        </div>
+
+        {/* =========================================================
+            BOTTOM SECTION: RESULTS THAT MATTER + TOP PERFORMING CONTENT
+        ========================================================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-4">
+          
+          {/* Left: RESULTS THAT MATTER (4 Top-Left & Top-Right Chamfered Stat Cards) */}
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
+            <div className="flex items-center space-x-2 text-[#d4f15d] mb-2">
+              <span className="font-sans text-xs sm:text-sm font-black uppercase tracking-widest border-b-2 border-[#d4f15d] pb-0.5">
+                RESULTS THAT MATTER
+              </span>
+              <DoodleCurvedArrow className="w-6 h-6 text-white rotate-[90deg] hidden sm:block" />
+            </div>
+
+            {/* 4 Cards Grid with Dual Chamfers */}
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={project.id + '-stats'}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.4 }}
+                className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"
+              >
+                {project.stats.map((stat, idx) => (
+                  <motion.div
+                    key={idx}
+                    whileHover={{ y: -5, scale: 1.03 }}
+                    className="bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 flex flex-col items-center text-center justify-between shadow-xl min-h-[175px] sm:min-h-[185px] cursor-pointer"
+                    style={{
+                      clipPath: "polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px)"
+                    }}
+                  >
+                    {/* Icon */}
+                    <div className="text-[#071911] pt-1">
+                      {renderStatIcon(stat.icon)}
+                    </div>
+
+                    {/* Value */}
+                    <div className="font-display text-4xl sm:text-[2.6rem] text-[#071911] leading-none font-black tracking-tight my-1">
+                      {stat.value}
+                    </div>
+
+                    {/* Label & Yellow Highlighter Underline */}
+                    <div className="w-full flex flex-col items-center">
+                      <div className="font-sans text-[10px] font-black uppercase tracking-wider text-neutral-800 leading-tight">
+                        {stat.label}
+                      </div>
+                      {/* Yellow Highlighter Stroke */}
+                      <div className="w-10 sm:w-12 h-1 bg-[#d4f15d] rounded-full mt-2" />
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Right: TOP PERFORMING CONTENT */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center space-x-3 text-white mb-6">
+              <span className="font-sans text-xs sm:text-sm font-black uppercase tracking-widest text-[#d4f15d] border-b-2 border-[#d4f15d] pb-0.5">
+                TOP PERFORMING CONTENT
+              </span>
+              <div className="text-white">
+                <DoodleBurst className="w-6 h-6 rotate-12" />
+              </div>
+            </div>
+
+            {/* Desktop View: 3 Mockup Phones */}
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={project.id + '-reels'}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.45 }}
+                className="hidden sm:flex flex-row items-center justify-center gap-4 md:gap-6 lg:gap-7 relative pt-2 pb-6"
+              >
+                
+                {/* Phone 1 (Left - Tilted) */}
+                <motion.div whileHover={{ scale: 1.05, y: -4 }} className="relative flex flex-col items-center group cursor-pointer">
+                  {/* Floating Yellow Sticky Note & Arrow on Left */}
+                  <div className="hidden sm:flex flex-col items-center absolute -left-10 lg:-left-12 top-1/3 z-30 pointer-events-none">
+                    <div 
+                      className="bg-[#d4f15d] text-[#071911] font-marker font-bold text-xs uppercase px-2.5 py-1.5 shadow-xl transform -rotate-6"
+                      style={{
+                        clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%)"
+                      }}
+                    >
+                      {project.topReels[0]?.views} <br /> Views
+                    </div>
+                    <DoodleCurvedArrow className="w-7 h-7 text-white rotate-[40deg] mt-1" />
+                  </div>
+
+                  {/* iPhone Frame */}
+                  <div className="w-40 sm:w-44 lg:w-44 xl:w-48 aspect-[9/18] bg-black rounded-[28px] sm:rounded-[34px] p-2 shadow-2xl border-3 border-neutral-700/80 transform sm:-rotate-2 sm:translate-y-2 hover:rotate-0 transition-transform duration-300 relative overflow-hidden">
+                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-2.5 bg-black rounded-full z-30" />
+                    
+                    <div className="w-full h-full rounded-[20px] sm:rounded-[26px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3 text-white">
+                      <img
+                        src={project.topReels[0]?.bgImg}
+                        alt={project.topReels[0]?.title}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40 pointer-events-none" />
+
+                      <div className="relative z-10 pt-2">
+                        <p className="font-serif text-[11px] sm:text-xs text-neutral-100 font-medium leading-snug drop-shadow-md text-center">
+                          {project.topReels[0]?.title}
                         </p>
-                        <div className="flex items-center space-x-1 text-[#d4f15d] text-[10px] mt-1 font-bold">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3 h-3">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                            <circle cx="12" cy="12" r="3" />
-                          </svg>
-                          <span>{reel.views}</span>
+                      </div>
+
+                      <div className="relative z-10 flex items-center justify-between pb-1">
+                        <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold">
+                          <span>👁</span>
+                          <span>{project.topReels[0]?.views}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Phone 2 (Center - Prominent) */}
+                <motion.div whileHover={{ scale: 1.1, y: -6 }} className="relative flex flex-col items-center group z-20 cursor-pointer">
+                  <div className="w-42 sm:w-46 lg:w-46 xl:w-50 aspect-[9/18] bg-black rounded-[28px] sm:rounded-[34px] p-2 shadow-2xl border-3 border-neutral-700/80 transform sm:scale-105 hover:scale-110 transition-transform duration-300 relative overflow-hidden">
+                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-2.5 bg-black rounded-full z-30" />
+                    
+                    <div className="w-full h-full rounded-[20px] sm:rounded-[26px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3 text-white">
+                      <img
+                        src={project.topReels[1]?.bgImg}
+                        alt={project.topReels[1]?.title}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
+
+                      <div className="relative z-10 flex items-center justify-between text-[9px] text-neutral-300 opacity-80 pt-1">
+                        <span>‹</span>
+                        <span>...</span>
+                      </div>
+
+                      <div className="relative z-10 pb-1">
+                        <span className="font-serif text-xs text-neutral-300 italic block">A Premium</span>
+                        <h4 className="font-serif text-base sm:text-lg font-bold text-white leading-tight">
+                          Renovation
+                        </h4>
+                        <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full inline-flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold mt-1.5">
+                          <span>👁</span>
+                          <span>{project.topReels[1]?.views}</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
+                  <div className="hidden sm:flex flex-col items-center absolute left-1/2 -translate-x-1/2 -bottom-10 z-30 pointer-events-none">
+                    <DoodleCurvedArrow className="w-5 h-5 text-white rotate-[180deg]" />
+                    <div 
+                      className="bg-[#d4f15d] text-[#071911] font-marker font-bold text-xs uppercase px-3 py-1 shadow-xl transform rotate-2"
+                      style={{
+                        clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%)"
+                      }}
+                    >
+                      {project.topReels[1]?.views} Views
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Phone 3 (Right - Tilted) */}
+                <motion.div whileHover={{ scale: 1.05, y: -4 }} className="relative flex flex-col items-center group cursor-pointer">
+                  <div className="w-40 sm:w-44 lg:w-44 xl:w-48 aspect-[9/18] bg-black rounded-[28px] sm:rounded-[34px] p-2 shadow-2xl border-3 border-neutral-700/80 transform sm:rotate-2 sm:translate-y-2 hover:rotate-0 transition-transform duration-300 relative overflow-hidden">
+                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-2.5 bg-black rounded-full z-30" />
+                    
+                    <div className="w-full h-full rounded-[20px] sm:rounded-[26px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3 text-white">
+                      <img
+                        src={project.topReels[2]?.bgImg}
+                        alt={project.topReels[2]?.title}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/40 pointer-events-none" />
+
+                      <div className="relative z-10 pt-2 text-center">
+                        <p className="font-serif text-[11px] sm:text-xs text-neutral-100 font-medium leading-snug drop-shadow-md">
+                          {project.topReels[2]?.title}
+                        </p>
+                      </div>
+
+                      <div className="relative z-10 flex items-center justify-between pb-1">
+                        <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full flex items-center space-x-1 text-[10px] text-[#f4f0e6] font-bold">
+                          <span>👁</span>
+                          <span>{project.topReels[2]?.views}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="hidden sm:flex flex-col items-center absolute -right-10 lg:-right-12 top-1/3 z-30 pointer-events-none">
+                    <div 
+                      className="bg-[#d4f15d] text-[#071911] font-marker font-bold text-xs uppercase px-2.5 py-1.5 shadow-xl transform rotate-6"
+                      style={{
+                        clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%)"
+                      }}
+                    >
+                      {project.topReels[2]?.views} <br /> Views
+                    </div>
+                    <DoodleCurvedArrow className="w-7 h-7 text-white -rotate-[80deg] mt-1" />
+                  </div>
+                </motion.div>
+
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Mobile View: Interactive Carousel */}
+            <div className="flex sm:hidden flex-col items-center justify-center relative pt-2 pb-2">
+              <AnimatePresence mode="wait">
+                <motion.div 
+                  key={mobileReelIndex + '-' + project.id}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative flex flex-col items-center w-full max-w-[260px]"
+                >
+                  
+                  {/* Yellow Sticky Note on Mobile */}
+                  <div className="absolute -top-3.5 right-3 z-30">
+                    <div 
+                      className="bg-[#d4f15d] text-[#071911] font-marker font-bold text-xs uppercase px-3 py-1 shadow-xl transform rotate-3"
+                      style={{
+                        clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%)"
+                      }}
+                    >
+                      {project.topReels[mobileReelIndex]?.views} Views
+                    </div>
+                  </div>
+
+                  {/* iPhone Frame */}
+                  <div className="w-52 aspect-[9/18] bg-black rounded-[32px] p-2.5 shadow-2xl border-3 border-neutral-700/90 relative overflow-hidden">
+                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-14 h-3 bg-black rounded-full z-30" />
+                    
+                    <div className="w-full h-full rounded-[24px] overflow-hidden bg-neutral-900 relative flex flex-col justify-between p-3.5 text-white">
+                      <img
+                        src={project.topReels[mobileReelIndex]?.bgImg}
+                        alt={project.topReels[mobileReelIndex]?.title}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40 pointer-events-none" />
+
+                      <div className="relative z-10 pt-2 text-center">
+                        <p className="font-serif text-xs text-neutral-100 font-medium leading-snug drop-shadow-md">
+                          {project.topReels[mobileReelIndex]?.title}
+                        </p>
+                      </div>
+
+                      <div className="relative z-10 flex items-center justify-start pb-1">
+                        <div className="bg-black/60 backdrop-blur-sm border border-white/10 px-2.5 py-0.5 rounded-full flex items-center space-x-1 text-[11px] text-[#f4f0e6] font-bold">
+                          <span>👁</span>
+                          <span>{project.topReels[mobileReelIndex]?.views}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Mobile Carousel Controls: Prev/Next Buttons + Dots */}
+              <div className="flex items-center space-x-4 mt-5">
+                <motion.button
+                  whileTap={{ scale: 0.88 }}
+                  onClick={prevMobileReel}
+                  aria-label="Previous reel"
+                  className="w-9 h-9 rounded-full bg-[#0b2419] border border-[#d4f15d]/40 text-[#d4f15d] flex items-center justify-center hover:bg-[#d4f15d] hover:text-[#071911] transition-all cursor-pointer shadow-md text-lg font-bold"
+                >
+                  ‹
+                </motion.button>
+
+                <div className="flex items-center space-x-2">
+                  {project.topReels.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setMobileReelIndex(idx)}
+                      aria-label={`Go to reel ${idx + 1}`}
+                      className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        mobileReelIndex === idx ? 'w-6 bg-[#d4f15d]' : 'w-2.5 bg-neutral-600 hover:bg-neutral-400'
+                      }`}
+                    />
+                  ))}
                 </div>
-              ))}
+
+                <motion.button
+                  whileTap={{ scale: 0.88 }}
+                  onClick={nextMobileReel}
+                  aria-label="Next reel"
+                  className="w-9 h-9 rounded-full bg-[#0b2419] border border-[#d4f15d]/40 text-[#d4f15d] flex items-center justify-center hover:bg-[#d4f15d] hover:text-[#071911] transition-all cursor-pointer shadow-md text-lg font-bold"
+                >
+                  ›
+                </motion.button>
+              </div>
             </div>
           </div>
 
@@ -314,33 +569,38 @@ export const PortfolioSection = () => {
       </div>
 
       {/* Project Selector Navigation Bar (Cream Strip) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-6 pt-4">
-        <div className="bg-[#f4f0e6] text-[#071911] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 w-full pb-8 pt-6">
+        <div 
+          className="bg-[#f4f0e6] text-[#071911] px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xl"
+          style={{
+            clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
+          }}
+        >
           
           {/* Project Title Indicator */}
-          <div className="flex items-center space-x-3">
-            <span className="font-display text-2xl sm:text-3xl text-[#071911]">
+          <div className="flex items-center space-x-4">
+            <span className="font-display text-3xl sm:text-4xl text-[#071911] font-black">
               {project.id}
             </span>
-            <div className="w-[2px] h-6 bg-neutral-400" />
+            <div className="w-[2.5px] h-8 bg-neutral-900" />
             <div>
-              <span className="font-sans text-xs font-extrabold uppercase tracking-wider text-black block">
+              <span className="font-sans text-xs sm:text-sm font-black uppercase tracking-wider text-black block">
                 {project.clientName}
               </span>
-              <span className="font-sans text-[11px] text-neutral-600">
+              <span className="font-sans text-xs text-neutral-600 font-medium">
                 {project.tagline}
               </span>
             </div>
           </div>
 
           {/* Dots Pagination */}
-          <div className="flex items-center space-x-2.5">
+          <div className="flex items-center space-x-3">
             {portfolioProjects.map((p, idx) => (
               <button
                 key={p.id}
                 onClick={() => setCurrentProjectIndex(idx)}
                 aria-label={`View project ${p.clientName}`}
-                className={`w-3.5 h-3.5 rounded-full transition-all duration-300 ${
+                className={`w-3.5 h-3.5 rounded-full transition-all duration-300 cursor-pointer ${
                   currentProjectIndex === idx
                     ? 'bg-[#071911] scale-125'
                     : 'border-2 border-[#071911] bg-transparent hover:bg-neutral-400'
@@ -349,37 +609,24 @@ export const PortfolioSection = () => {
             ))}
           </div>
 
-          {/* Next / Prev Project Button */}
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={prevProject}
-              aria-label="Previous project"
-              className="p-2 rounded-full border border-neutral-400 hover:bg-neutral-200 text-[#071911] transition-colors"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-
-            <button
-              onClick={nextProject}
-              className="bg-[#d4f15d] text-[#071911] px-5 py-2 font-sans font-bold text-xs uppercase tracking-wider flex items-center space-x-2 hover:bg-black hover:text-[#d4f15d] transition-all shadow-md"
-              style={{
-                clipPath: "polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%)"
-              }}
-            >
-              <span>NEXT PROJECT</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
+          {/* Chamfered Next Project Button */}
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={nextProject}
+            className="bg-[#d4f15d] text-[#071911] px-6 py-3 font-sans font-black text-xs sm:text-sm uppercase tracking-wider flex items-center space-x-3 hover:bg-black hover:text-[#d4f15d] transition-all shadow-md cursor-pointer group"
+            style={{
+              clipPath: "polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)"
+            }}
+          >
+            <span>NEXT PROJECT</span>
+            <div className="w-6 h-6 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center text-xs group-hover:translate-x-0.5 transition-transform">
+              ➔
+            </div>
+          </motion.button>
 
         </div>
       </div>
-
-      {/* Striped Green Banner Footer */}
-      {/* <StripedBanner /> */}
 
     </section>
   )

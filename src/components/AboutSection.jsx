@@ -1,7 +1,7 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { teamMembers } from '../data/websiteData'
 import { ArrowUpRight } from './DoodleIcons'
-import StripedBanner from './StripedBanner'
 
 export const AboutSection = () => {
   /*
@@ -39,6 +39,26 @@ export const AboutSection = () => {
     return 'scale-[1.0] group-hover:scale-[1.05]'
   }
 
+  const teamGridVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  }
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    }
+  }
+
   return (
     <section
       id="about"
@@ -53,7 +73,11 @@ export const AboutSection = () => {
             GIANT BACKGROUND TITLE
             The title intentionally sits BEHIND the story card.
         ======================================================== */}
-        <h2
+        <motion.h2
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="
             pointer-events-none
             absolute
@@ -78,7 +102,7 @@ export const AboutSection = () => {
           "
         >
           ABOUT US
-        </h2>
+        </motion.h2>
 
         {/* =======================================================
             DESKTOP CONTENT GRID
@@ -93,7 +117,11 @@ export const AboutSection = () => {
             {/* Spacer creates the deliberate overlap with ABOUT US on desktop */}
             <div className="hidden lg:block lg:h-[130px] xl:h-[175px] 2xl:h-[210px]" />
 
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="
                 relative
                 z-20
@@ -194,13 +222,17 @@ export const AboutSection = () => {
                 />
               </div>
 
-            </div>
+            </motion.div>
           </div>
 
           {/* =====================================================
-              RIGHT — TEAM GRID
+              RIGHT — TEAM GRID (Staggered Entrance & Hover Lift)
           ====================================================== */}
-          <div
+          <motion.div
+            variants={teamGridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
             className="
               relative
               z-20
@@ -219,8 +251,11 @@ export const AboutSection = () => {
           >
 
             {teamMembers.map((member) => (
-              <div
+              <motion.div
                 key={member.id}
+                variants={cardVariants}
+                whileHover={{ y: -7, scale: 1.02 }}
+                transition={{ duration: 0.25 }}
                 className="
                   group
                   relative
@@ -236,9 +271,7 @@ export const AboutSection = () => {
                   xl:p-3
                   text-[#071911]
                   shadow-[0_12px_25px_rgba(0,0,0,0.18)]
-                  transition-transform
-                  duration-300
-                  hover:-translate-y-1.5
+                  cursor-pointer
                 "
                 style={{
                   clipPath:
@@ -364,17 +397,12 @@ export const AboutSection = () => {
 
                 </div>
 
-              </div>
+              </motion.div>
             ))}
 
-          </div>
+          </motion.div>
         </div>
       </div>
-
-      {/* =========================================================
-          STRIPED FOOTER
-      ========================================================== */}
-      {/* <StripedBanner /> */}
     </section>
   )
 }

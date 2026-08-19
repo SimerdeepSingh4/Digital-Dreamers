@@ -49,29 +49,17 @@ import ach2 from '../assets/achievements/image2.png'
 import ach3 from '../assets/achievements/image3.png'
 import ach4 from '../assets/achievements/image4.png'
 
-// Import Past Client Logos
+// Import Past Client Logos (10 Active Clients)
 import clientLogo19 from '../assets/Past clients/image19.png'
-import clientLogo20 from '../assets/Past clients/image20.jpeg'
 import clientLogo21 from '../assets/Past clients/image21.png'
-import clientLogo22 from '../assets/Past clients/image22.jpeg'
 import clientLogo23 from '../assets/Past clients/image23.jpeg'
 import clientLogo24 from '../assets/Past clients/image24.png'
-import clientLogo25 from '../assets/Past clients/image25.jpeg'
-import clientLogo26 from '../assets/Past clients/image26.jpeg'
 import clientLogo27 from '../assets/Past clients/image27.png'
-import clientLogo28 from '../assets/Past clients/image28.png'
 import clientLogo29 from '../assets/Past clients/image29.jpeg'
-import clientLogo30 from '../assets/Past clients/image30.jpeg'
-import clientLogo31 from '../assets/Past clients/image31.jpeg'
-import clientLogo32 from '../assets/Past clients/image32.jpeg'
-import clientLogo33 from '../assets/Past clients/image33.png'
-import clientLogo34 from '../assets/Past clients/image34.jpeg'
 import clientLogo35 from '../assets/Past clients/image35.png'
 import clientLogo36 from '../assets/Past clients/image36.png'
-import clientLogo37 from '../assets/Past clients/image37.png'
 import clientLogo38 from '../assets/Past clients/image38.png'
 import clientLogo39 from '../assets/Past clients/image39.png'
-import clientLogo40 from '../assets/Past clients/image40.png'
 
 // Team Data (About Us)
 export const teamMembers = [
@@ -239,20 +227,6 @@ export const pastClients = [
   }
 ]
 
-// Extra partner logos from Past clients asset folder for marquee/ticker
-export const brandLogos = [
-  clientLogo19,
-  clientLogo20,
-  clientLogo21,
-  clientLogo22,
-  clientLogo23,
-  clientLogo24,
-  clientLogo25,
-  clientLogo26,
-  clientLogo27,
-  clientLogo28,
-  clientLogo33
-]
 
 // Selected Projects / Portfolio Projects
 export const portfolioProjects = [

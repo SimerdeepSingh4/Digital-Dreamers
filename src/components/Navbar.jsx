@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowUpRight } from './DoodleIcons'
 
-export const Navbar = ({ activeSection = "hero", onMenuToggle, isMenuOpen }) => {
+export const Navbar = ({ activeSection = "hero", onMenuToggle, isMenuOpen, lenis }) => {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -12,9 +13,19 @@ export const Navbar = ({ activeSection = "hero", onMenuToggle, isMenuOpen }) => 
         setScrolled(false)
       }
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const handleLinkClick = (e, href) => {
+    e.preventDefault()
+    if (lenis) {
+      lenis.scrollTo(href, { duration: 1.3 })
+    } else {
+      const el = document.querySelector(href)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   const navLinks = [
     { name: "ABOUT US", href: "#about" },
@@ -36,7 +47,8 @@ export const Navbar = ({ activeSection = "hero", onMenuToggle, isMenuOpen }) => 
         {/* Brand Logo */}
         <a 
           href="#hero" 
-          className="group flex flex-col leading-none select-none tracking-tight focus:outline-none"
+          onClick={(e) => handleLinkClick(e, '#hero')}
+          className="group flex flex-col leading-none select-none tracking-tight focus:outline-none cursor-pointer"
         >
           <span className="font-display text-2xl sm:text-3xl text-[#d4f15d] group-hover:text-white transition-colors duration-200">
             DIGITAL
@@ -54,31 +66,28 @@ export const Navbar = ({ activeSection = "hero", onMenuToggle, isMenuOpen }) => 
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative font-sans text-xs xl:text-sm font-semibold tracking-wider transition-colors duration-200 py-1 ${
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={`relative font-sans text-xs xl:text-sm font-semibold tracking-wider transition-colors duration-200 py-1 cursor-pointer ${
                   isActive ? 'text-[#d4f15d]' : 'text-neutral-300 hover:text-[#d4f15d]'
                 }`}
               >
                 {link.name}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d4f15d] rounded-full animate-pulse" />
+                  <motion.span 
+                    layoutId="activeNavLine"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d4f15d] rounded-full"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                  />
                 )}
               </a>
             )
           })}
         </nav>
 
-        {/* Action & Menu Button */}
-        <div className="flex items-center space-x-3">
-          <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center space-x-1 px-4 py-2 rounded-full border border-[#d4f15d]/40 text-[#d4f15d] text-xs font-bold uppercase tracking-wider hover:bg-[#d4f15d] hover:text-[#071911] transition-all duration-300"
-          >
-            <span>Let's Talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-
-          {/* Hamburger / Circle Button */}
-          <button
+        {/* Mobile Hamburger Menu Button (hidden on desktop) */}
+        <div className="flex items-center space-x-3 lg:hidden">
+          <motion.button
+            whileTap={{ scale: 0.9 }}
             onClick={onMenuToggle}
             aria-label="Toggle navigation menu"
             className={`w-11 h-11 rounded-full border border-neutral-400 hover:border-[#d4f15d] flex flex-col items-center justify-center space-y-1.5 transition-all duration-200 cursor-pointer ${
@@ -94,7 +103,7 @@ export const Navbar = ({ activeSection = "hero", onMenuToggle, isMenuOpen }) => 
             <span className={`w-5 h-[2px] transition-all duration-300 ${
               isMenuOpen ? '-rotate-45 -translate-y-2 bg-[#071911]' : 'bg-neutral-200'
             }`} />
-          </button>
+          </motion.button>
         </div>
 
       </div>

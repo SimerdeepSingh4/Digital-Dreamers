@@ -1,7 +1,7 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { servicesList } from '../data/websiteData'
 import { ArrowUpRight, DoodleBurst } from './DoodleIcons'
-import StripedBanner from './StripedBanner'
 
 export const ServicesSection = () => {
   const topServices = servicesList.slice(0, 4)
@@ -57,41 +57,86 @@ export const ServicesSection = () => {
     }
   }
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1
+      }
+    }
+  }
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    }
+  }
+
   return (
     <section id="services" className="relative bg-[#071911] text-white">
 
-      {/* Main Content Area filling full viewport */}
+      {/* Main Content Area */}
       <div className="min-h-screen max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-center pt-20 sm:pt-24 pb-10 sm:pb-12">
 
         {/* Header Row: Title & Subtitle */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 pb-4 lg:pb-6 mb-6 lg:mb-3">
 
-          {/* Section Heading */}
-          <div className="relative inline-block">
+          {/* Section Heading with Burst */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative inline-block"
+          >
             <h2 className="font-['Anton'] text-6xl sm:text-8xl md:text-9xl lg:text-[8rem] xl:text-[9.2rem] 2xl:text-[10rem] tracking-tight uppercase text-[#d4f15d] leading-[0.82] select-none">
               OUR SERVICES
             </h2>
-            <div className="absolute -top-4 -right-8 hidden sm:block">
-              <DoodleBurst className="w-8 h-8 sm:w-10 sm:h-10 text-white rotate-12" />
-            </div>
-          </div>
+            <motion.div
+              animate={{ rotate: [12, 20, 12] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-4 -right-8 hidden sm:block pointer-events-none"
+            >
+              <DoodleBurst className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
+            </motion.div>
+          </motion.div>
 
           {/* Subtitle with Arrow */}
-          <div className="max-w-md lg:max-w-xl lg:pb-2 flex flex-col items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-md lg:max-w-xl lg:pb-2 flex flex-col items-start"
+          >
             <p className="font-sans text-sm sm:text-base lg:text-[17px] xl:text-[18px] text-neutral-200 leading-[1.45]">
               From content that connects to campaigns that convert, we offer end-to-end creative and digital solutions to help your brand stand out and grow.
             </p>
             <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 text-[#d4f15d] mt-2" strokeWidth={2.5} />
-          </div>
+          </motion.div>
 
         </div>
 
-        {/* Top 4 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 lg:gap-5 mb-4 lg:mb-5">
-          {topServices.map((service) => (
-            <div
+        {/* Top 4 Cards Grid with Staggered Entrance */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 lg:gap-5 mb-4 lg:mb-5"
+        >
+          {topServices.map((service, idx) => (
+            <motion.div
               key={service.id}
-              className="bg-[#f4f0e6] text-[#071911] p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden"
+              variants={cardVariants}
+              whileHover={{ y: -7, scale: 1.02 }}
+              transition={{ duration: 0.25 }}
+              className="bg-[#f4f0e6] text-[#071911] p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between shadow-xl relative group overflow-hidden cursor-pointer"
               style={{
                 clipPath: "polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%)"
               }}
@@ -108,7 +153,7 @@ export const ServicesSection = () => {
                   </div>
 
                   {/* Icon Circle in Lime */}
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shadow-md">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                     {renderIcon(service.iconType)}
                   </div>
                 </div>
@@ -127,9 +172,9 @@ export const ServicesSection = () => {
                 </p>
               </div>
 
-              {/* Bottom Cutout Asset with Yellow-Green Geometric Shape completely flush to left & bottom edge */}
+              {/* Bottom Cutout Asset with Floating Bobbing */}
               <div className="relative mt-4 sm:mt-5 h-28 sm:h-32 lg:h-36 flex items-end -mx-4 -mb-4 sm:-mx-4.5 sm:-mb-4.5 lg:-mx-5 lg:-mb-5">
-                {/* Yellow-Green irregular polygon covering left ~74% and flush with card edges */}
+                {/* Yellow-Green irregular polygon */}
                 <div
                   className="absolute left-0 bottom-0 w-[74%] h-full bg-[#d4f15d]"
                   style={{
@@ -137,29 +182,40 @@ export const ServicesSection = () => {
                   }}
                 />
 
-                {/* Product/Illustration cutout */}
-                <img
+                {/* Product/Illustration cutout with subtle floating oscillation */}
+                <motion.img
+                  animate={{ y: [-3, 3, -3] }}
+                  transition={{ duration: 3 + idx * 0.5, repeat: Infinity, ease: "easeInOut" }}
                   src={service.image}
                   alt={service.title}
-                  className="relative z-10 w-[78%] h-full object-contain object-bottom transition-transform duration-500 group-hover:scale-105 pl-3"
+                  className="relative z-10 w-[78%] h-full object-contain object-bottom transition-transform duration-300 group-hover:scale-108 pl-3"
                 />
 
-                {/* Corner Arrow sitting on the cream background at bottom right */}
+                {/* Corner Arrow */}
                 <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 pointer-events-none">
-                  <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#071911] stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#071911] stroke-[2.5] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </div>
               </div>
 
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Bottom 2 Wide Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-4.5 lg:gap-5">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-40px" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-4.5 lg:gap-5"
+        >
 
           {/* Card 05: Website Development */}
-          <div
-            className="lg:col-span-8 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -5, scale: 1.01 }}
+            transition={{ duration: 0.25 }}
+            className="lg:col-span-8 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl group cursor-pointer"
             style={{
               clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
             }}
@@ -179,7 +235,7 @@ export const ServicesSection = () => {
             </div>
 
             <div className="flex items-center space-x-3.5 max-w-sm">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 shadow-md">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
                 {renderIcon(bottomServices[0].iconType)}
               </div>
               <p className="font-sans text-xs sm:text-[13px] text-neutral-800 leading-snug">
@@ -188,13 +244,16 @@ export const ServicesSection = () => {
             </div>
 
             <div className="self-end sm:self-center">
-              <ArrowUpRight className="w-5 h-5 text-[#071911] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform stroke-[2.5]" />
+              <ArrowUpRight className="w-5 h-5 text-[#071911] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform stroke-[2.5]" />
             </div>
-          </div>
+          </motion.div>
 
           {/* Card 06: Meta Ads */}
-          <div
-            className="lg:col-span-4 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex items-center justify-between gap-4 shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -5, scale: 1.01 }}
+            transition={{ duration: 0.25 }}
+            className="lg:col-span-4 bg-[#f4f0e6] text-[#071911] p-3.5 sm:p-4 lg:p-4.5 flex items-center justify-between gap-4 shadow-xl group cursor-pointer"
             style={{
               clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)"
             }}
@@ -214,19 +273,16 @@ export const ServicesSection = () => {
             </div>
 
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shadow-md">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                 {renderIcon(bottomServices[1].iconType)}
               </div>
-              <ArrowUpRight className="w-5 h-5 text-[#071911] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform stroke-[2.5]" />
+              <ArrowUpRight className="w-5 h-5 text-[#071911] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform stroke-[2.5]" />
             </div>
-          </div>
+          </motion.div>
 
-        </div>
+        </motion.div>
 
       </div>
-
-      {/* Striped Green Banner Footer placed below the screen view */}
-      {/* <StripedBanner /> */}
 
     </section>
   )

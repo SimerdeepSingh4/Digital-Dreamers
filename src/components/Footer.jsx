@@ -1,11 +1,9 @@
 import React, { useMemo } from 'react'
-import {
-  Thick3DArrow,
-} from './DoodleIcons'
+import { motion } from 'framer-motion'
 import { buildNormalizedStripPath, PAPER_GRAIN_URI } from '../utils/TornPaperStrip'
 import { buildTornEdgePath } from '../utils/TornPaper'
 
-export const Footer = () => {
+export const Footer = ({ lenis }) => {
   const tornOuterPath = useMemo(
     () =>
       buildNormalizedStripPath(84, {
@@ -37,6 +35,16 @@ export const Footer = () => {
     () => buildTornEdgePath(88, { topSteps: 40, sideSteps: 30 }),
     []
   )
+
+  const handleLinkClick = (e, href) => {
+    e.preventDefault()
+    if (lenis) {
+      lenis.scrollTo(href, { duration: 1.4 })
+    } else {
+      const el = document.querySelector(href)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <footer className="relative w-full z-20 overflow-visible pt-8 sm:pt-10">
@@ -77,9 +85,10 @@ export const Footer = () => {
 
       {/* Floating Overlays */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 absolute inset-0 z-30 pointer-events-none flex items-center justify-center">
-        {/* Left: Black Hand-Torn Paper Note with White Torn Edge (Positioned left) */}
-        <div
-          className="hidden md:block absolute left-4 lg:left-8 xl:left-12 top-1/2 -translate-y-[45%] p-1 sm:p-1.5 bg-[#f4f0e6] w-[180px] lg:w-[210px] shrink-0 transform -rotate-3 pointer-events-auto drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+        {/* Left: Black Hand-Torn Paper Note */}
+        <motion.div
+          whileHover={{ scale: 1.05, rotate: 0 }}
+          className="hidden md:block absolute left-4 lg:left-8 xl:left-12 top-1/2 -translate-y-[45%] p-1 sm:p-1.5 bg-[#f4f0e6] w-[180px] lg:w-[210px] shrink-0 transform -rotate-3 pointer-events-auto drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] cursor-pointer"
           style={{
             clipPath: 'url(#footer-torn-note-outer)',
             backgroundImage: `url("${PAPER_GRAIN_URI}")`,
@@ -98,7 +107,7 @@ export const Footer = () => {
             </p>
             <div className="w-12 sm:w-14 h-[2px] bg-[#d4f15d] mt-1.5 rounded-full" />
           </div>
-        </div>
+        </motion.div>
 
         {/* Center: Perfectly Centered Footer Content */}
         <div className="w-full max-w-3xl mx-auto flex flex-col items-center justify-center text-center space-y-2 pt-8 sm:pt-9 md:pt-10 px-4 pointer-events-auto">
@@ -111,27 +120,27 @@ export const Footer = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] sm:text-xs md:text-[13px] font-sans font-bold text-[#071911] uppercase tracking-wider">
-            <a href="#hero" className="hover:text-black hover:underline transition-all">
+            <a href="#hero" onClick={(e) => handleLinkClick(e, '#hero')} className="hover:text-black hover:underline transition-all cursor-pointer">
               Home
             </a>
             <span className="opacity-40">•</span>
-            <a href="#about" className="hover:text-black hover:underline transition-all">
+            <a href="#about" onClick={(e) => handleLinkClick(e, '#about')} className="hover:text-black hover:underline transition-all cursor-pointer">
               About
             </a>
             <span className="opacity-40">•</span>
-            <a href="#services" className="hover:text-black hover:underline transition-all">
+            <a href="#services" onClick={(e) => handleLinkClick(e, '#services')} className="hover:text-black hover:underline transition-all cursor-pointer">
               Services
             </a>
             <span className="opacity-40">•</span>
-            <a href="#clients" className="hover:text-black hover:underline transition-all">
+            <a href="#clients" onClick={(e) => handleLinkClick(e, '#clients')} className="hover:text-black hover:underline transition-all cursor-pointer">
               Clients
             </a>
             <span className="opacity-40">•</span>
-            <a href="#work" className="hover:text-black hover:underline transition-all">
+            <a href="#work" onClick={(e) => handleLinkClick(e, '#work')} className="hover:text-black hover:underline transition-all cursor-pointer">
               Portfolio
             </a>
             <span className="opacity-40">•</span>
-            <a href="#contact" className="hover:text-black hover:underline transition-all">
+            <a href="#contact" onClick={(e) => handleLinkClick(e, '#contact')} className="hover:text-black hover:underline transition-all cursor-pointer">
               Contact
             </a>
           </div>

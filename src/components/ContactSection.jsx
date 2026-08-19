@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { contactDetails } from '../data/websiteData'
 import {
@@ -88,12 +89,22 @@ export const ContactSection = () => {
           {/* =========================================================
               COLUMN 1 (Left): Headline, Mission & Scribble CTA
           ========================================================== */}
-          <div className="w-full lg:w-[34%] xl:w-[36%] shrink-0 relative flex flex-col justify-between space-y-8 sm:space-y-5">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full lg:w-[34%] xl:w-[36%] shrink-0 relative flex flex-col justify-between space-y-8 sm:space-y-5"
+          >
             <div>
               {/* Decorative Burst */}
-              <div className="absolute -top-6 sm:-top-8 right-2 sm:-right-1">
-                <DoodleBurst className="w-7 h-7 sm:w-10 sm:h-10 text-[#f4f0e6] rotate-[24deg]" />
-              </div>
+              <motion.div 
+                animate={{ rotate: [24, 32, 24] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-6 sm:-top-8 right-2 sm:-right-1 pointer-events-none"
+              >
+                <DoodleBurst className="w-7 h-7 sm:w-10 sm:h-10 text-[#f4f0e6]" />
+              </motion.div>
 
               {/* Huge Headline */}
               <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl xl:text-[9.5rem] 2xl:text-[10.5rem] leading-[0.95] tracking-[-0.05em] uppercase select-none">
@@ -111,7 +122,10 @@ export const ContactSection = () => {
             </div>
 
             {/* Handwritten Scribble CTA Oval with Star */}
-            <div className="relative inline-flex items-center justify-center p-3.5 sm:p-5 max-w-[280px] sm:max-w-[320px] rotate-[-10deg] my-2 sm:my-0">
+            <motion.div 
+              whileHover={{ scale: 1.05, rotate: -6 }}
+              className="relative inline-flex items-center justify-center p-3.5 sm:p-5 max-w-[280px] sm:max-w-[320px] rotate-[-10deg] my-2 sm:my-0 cursor-pointer"
+            >
               <ScribbleCircle className="absolute inset-0 w-full h-full text-[#d4f15d] scale-[1.08] pointer-events-none" />
               <div className="relative z-10 text-center">
                 <p className="font-marker text-xs sm:text-sm lg:text-base text-[#d4f15d] uppercase leading-tight tracking-wide">
@@ -123,23 +137,31 @@ export const ContactSection = () => {
               <div className="absolute bottom-10 sm:bottom-14 left-10 sm:left-14 text-[#d4f15d]">
                 <DoodleStar className="w-8 h-8 sm:w-12 sm:h-12 rotate-[-12deg]" />
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* =========================================================
               COLUMN 2 (Middle): 3 Cream Info Cards + 1 Lime Social Card
           ========================================================== */}
-          <div className="w-full lg:w-[28%] xl:w-[26%] max-w-[420px] lg:max-w-[340px] xl:max-w-[360px] shrink-0 flex flex-col space-y-3 sm:space-y-3.5 pt-4 lg:pt-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full lg:w-[28%] xl:w-[26%] max-w-[420px] lg:max-w-[340px] xl:max-w-[360px] shrink-0 flex flex-col space-y-3 sm:space-y-3.5 pt-4 lg:pt-10"
+          >
             {/* 1. Phone */}
-            <a
+            <motion.a
+              whileHover={{ y: -3, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href={`tel:${contactDetails.phone.replace(/[^0-9+]/g, '')}`}
-              className="bg-[#f4f0e6] text-[#071911] px-4 py-3 sm:px-4.5 sm:py-3.5 flex items-center gap-4 shadow-md hover:-translate-y-0.5 transition-transform group"
+              className="bg-[#f4f0e6] text-[#071911] px-4 py-3 sm:px-4.5 sm:py-3.5 flex items-center gap-4 shadow-md group cursor-pointer"
               style={{
                 clipPath:
                   'polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)',
               }}
             >
-              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 group-hover:scale-108 transition-transform shadow-sm">
                 <PhoneIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
               </div>
               <div className="min-w-0 flex-1">
@@ -150,18 +172,20 @@ export const ContactSection = () => {
                   {contactDetails.phone}
                 </span>
               </div>
-            </a>
+            </motion.a>
 
             {/* 2. Email */}
-            <a
+            <motion.a
+              whileHover={{ y: -3, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href={`mailto:${contactDetails.email}`}
-              className="bg-[#f4f0e6] text-[#071911] px-4 py-3 sm:px-4.5 sm:py-3.5 flex items-center gap-4 shadow-md hover:-translate-y-0.5 transition-transform group"
+              className="bg-[#f4f0e6] text-[#071911] px-4 py-3 sm:px-4.5 sm:py-3.5 flex items-center gap-4 shadow-md group cursor-pointer"
               style={{
                 clipPath:
                   'polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)',
               }}
             >
-              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 group-hover:scale-108 transition-transform shadow-sm">
                 <MailIcon className="w-5 h-5 sm:w-6 sm:h-6 stroke-current stroke-[2]" />
               </div>
               <div className="min-w-0 flex-1">
@@ -172,17 +196,18 @@ export const ContactSection = () => {
                   {contactDetails.email}
                 </span>
               </div>
-            </a>
+            </motion.a>
 
             {/* 3. Location */}
-            <div
-              className="bg-[#f4f0e6] text-[#071911] px-4 py-3 sm:px-4.5 sm:py-3.5 flex items-center gap-4 shadow-md hover:-translate-y-0.5 transition-transform group"
+            <motion.div
+              whileHover={{ y: -3, scale: 1.02 }}
+              className="bg-[#f4f0e6] text-[#071911] px-4 py-3 sm:px-4.5 sm:py-3.5 flex items-center gap-4 shadow-md group cursor-default"
               style={{
                 clipPath:
                   'polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)',
               }}
             >
-              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#d4f15d] text-[#071911] flex items-center justify-center shrink-0 group-hover:scale-108 transition-transform shadow-sm">
                 <LocationIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
               </div>
               <div className="min-w-0 flex-1">
@@ -193,10 +218,11 @@ export const ContactSection = () => {
                   {contactDetails.location}
                 </span>
               </div>
-            </div>
+            </motion.div>
 
-            {/* 4. Follow Our Journey Lime Card (Top-Left & Bottom-Right Chamfered) */}
-            <div
+            {/* 4. Follow Our Journey Lime Card */}
+            <motion.div
+              whileHover={{ scale: 1.02 }}
               className="bg-[#d4f15d] text-[#071911] px-5 py-4 sm:px-6 sm:py-4.5 shadow-lg flex items-center gap-4.5 mt-1 sm:mt-2"
               style={{
                 clipPath:
@@ -209,60 +235,78 @@ export const ContactSection = () => {
                   FOLLOW OUR JOURNEY
                 </span>
                 <div className="flex items-center gap-2 sm:gap-2.5 mt-2.5">
-                  <a
+                  <motion.a
+                    whileHover={{ scale: 1.2, rotate: 6 }}
+                    whileTap={{ scale: 0.9 }}
                     href="https://instagram.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-sm"
+                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center shadow-sm"
                     aria-label="Instagram"
                   >
                     <InstagramIcon className="w-4 h-4" />
-                  </a>
-                  <a
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ scale: 1.2, rotate: -6 }}
+                    whileTap={{ scale: 0.9 }}
                     href="https://facebook.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-sm"
+                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center shadow-sm"
                     aria-label="Facebook"
                   >
                     <FacebookIcon className="w-4 h-4" />
-                  </a>
-                  <a
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ scale: 1.2, rotate: 6 }}
+                    whileTap={{ scale: 0.9 }}
                     href="https://youtube.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-sm"
+                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center shadow-sm"
                     aria-label="YouTube"
                   >
                     <YoutubeIcon className="w-4 h-4" />
-                  </a>
-                  <a
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ scale: 1.2, rotate: -6 }}
+                    whileTap={{ scale: 0.9 }}
                     href="https://linkedin.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform shadow-sm"
+                    className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-[#071911] text-[#d4f15d] flex items-center justify-center shadow-sm"
                     aria-label="LinkedIn"
                   >
                     <LinkedinIcon className="w-4 h-4" />
-                  </a>
+                  </motion.a>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* =========================================================
               COLUMN 3 (Right): Send Us A Message Form & Phone Receiver
           ========================================================== */}
-          <div className="w-full lg:w-[36%] xl:w-[36%] relative flex flex-col items-start lg:pl-6 xl:pl-8">
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full lg:w-[36%] xl:w-[36%] relative flex flex-col items-start lg:pl-6 xl:pl-8"
+          >
 
             {/* Desktop Vertical Divider on the left */}
             <div className="hidden lg:block absolute left-0 top-2 bottom-4 w-px bg-[#d4f15d]/40" />
 
-            {/* Floating Note: WE REPLY FAST! with curved arrow pointing to phone */}
+            {/* Floating Note: WE REPLY FAST! */}
             <div className="hidden lg:flex flex-col items-center absolute -top-7 -right-10 xl:-right-12 z-30 pointer-events-none">
-              <span className="font-marker text-lg xl:text-xl text-[#d4f15d] -rotate-6 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              <motion.span 
+                animate={{ rotate: [-6, -2, -6] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="font-marker text-lg xl:text-xl text-[#d4f15d] tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              >
                 WE REPLY <br /> FAST!
-              </span>
+              </motion.span>
               <DoodleCurvedArrow className="w-18 h-18 text-[#d4f15d] rotate-[250deg] mt-2 ml-3" />
             </div>
 
@@ -351,14 +395,16 @@ export const ContactSection = () => {
                   />
 
                   <div className="pt-2">
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.96 }}
                       type="submit"
                       disabled={loading}
-                      className="inline-flex items-center space-x-2.5 px-6 py-3 bg-[#071911] text-[#d4f15d] font-sans font-extrabold text-xs uppercase tracking-wider hover:bg-black hover:scale-105 active:scale-95 transition-all shadow-md cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center space-x-2.5 px-6 py-3 bg-[#071911] text-[#d4f15d] font-sans font-extrabold text-xs uppercase tracking-wider hover:bg-black transition-all shadow-md cursor-pointer disabled:opacity-60"
                     >
                       <span>{loading ? 'CONNECTING...' : "LET'S CONNECT"}</span>
                       <ArrowUpRight className="w-4 h-4 text-[#d4f15d] stroke-[2.5]" />
-                    </button>
+                    </motion.button>
                   </div>
                 </form>
               )}
@@ -373,13 +419,15 @@ export const ContactSection = () => {
                   clipPath: 'polygon(0 42%, 100% 12%, 100% 100%, 0 100%)',
                 }}
               />
-              <img
+              <motion.img
+                animate={{ y: [-3, 3, -3] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 src={contactDetails.phoneImage}
                 alt="Telephone"
                 className="w-full h-auto object-contain transform translate-x-4 xl:translate-x-6 drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)] contrast-110"
               />
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>
